@@ -1,6 +1,7 @@
 // Kontaktų forma: patikrina užklausą ir išsiunčia ją el. paštu per Resend.
 
 const PLANS = {
+  svetaine: 'Nauja svetainė',
   idiegimas: 'AI įdiegimas',
   'dgx-spark': 'DGX Spark',
   rtx5090: 'AI kompiuteris RTX 5090',

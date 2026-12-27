@@ -20,8 +20,8 @@ test('calculator page has FAQPage and BreadcrumbList jsonld', () => {
   assert.ok(types.includes('BreadcrumbList'));
 });
 
-test('compact calculator on home', () => {
-  const h = page('/');
+test('compact calculator on the ai page', () => {
+  const h = page('/ai');
   assert.match(h, /data-calc[^>]*data-compact/);
   assert.match(h, /type="range"/);
 });
@@ -33,7 +33,7 @@ test('cta prefill link present', () => {
 
 test('apytikslis įvertinimas label present', () => {
   assert.ok(page('/skaiciuokle').includes('apytikslis įvertinimas'));
-  assert.ok(page('/').includes('apytikslis įvertinimas'));
+  assert.ok(page('/ai').includes('apytikslis įvertinimas'));
 });
 
 test('calculator script is an external module', () => {

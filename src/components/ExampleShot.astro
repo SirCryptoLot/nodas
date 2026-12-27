@@ -1,0 +1,10 @@
+---
+// Pavyzdinės svetainės vaizdas kompiuteryje ir telefone. Nuotraukos: public/pavyzdziai.
+interface Props { eager?: boolean }
+const { eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+<div class="shots">
+  <img class="shot" src="/pavyzdziai/studija.jpg" width="1600" height="1000" loading={loading} alt="Kūrybos studijos svetainės pradžios puslapis kompiuteryje">
+  <img class="shot shot-tel" src="/pavyzdziai/studija-tel.jpg" width="780" height="1600" loading={loading} alt="Ta pati svetainė telefone">
+</div>

@@ -1,6 +1,7 @@
 // Užklausos formos pasirinkimai. Turi sutapti su PLANS faile api/contact.js.
 export const PLAN_OPTIONS: [string, string][] = [
   ['nezinau', 'Dar nežinau'],
+  ['svetaine', 'Nauja svetainė'],
   ['idiegimas', 'AI įdiegimas į mano kompiuterį'],
   ['dgx-spark', 'NVIDIA DGX Spark'],
   ['rtx5090', 'AI kompiuteris su RTX 5090'],

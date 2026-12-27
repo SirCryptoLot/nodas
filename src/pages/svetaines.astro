@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../data/site';
+import { webParts, webFaq } from '../data/web';
+import { breadcrumbs, faqPage } from '../lib/seo';
+
+const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Svetainės', path: '/svetaines' }];
+---
+<Base
+  title="Svetainių kūrimas įmonėms"
+  description="Svetainės mažoms įmonėms: gerai veikia telefone, turi lietuvišką administravimą, o registraciją, galeriją ar naujienas galima įjungti, kai prireikia."
+  path="/svetaines"
+  jsonld={[breadcrumbs(crumbs, SITE), faqPage(webFaq)]}
+>
+  <section class="section page-head">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>Svetainė, kurią valdote patys</h1>
+      <p class="lead">Klientas telefone iškart randa, ką darote ir kaip paskambinti. O jūs darbo laiką ar kainą pasikeičiate patys.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/kontaktai?plan=svetaine">Gauti pasiūlymą</a>
+        <a class="btn btn-secondary" href="/pavyzdziai">Žiūrėti pavyzdį</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap two-col">
+      <div class="section-head">
+        <h2>Tik tai, ko reikia</h2>
+        <p>Pradėkite nuo vieno puslapio. Kitas dalis įjungsime, kai jų prireiks.</p>
+      </div>
+      <dl class="parts">
+        {webParts.map((p) => <div><dt>{p.name}</dt><dd>{p.text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid-2 gap-wide">
+      <div>
+        <h2>Kas įeina</h2>
+        <ul class="checks">
+          <li>Dizainas pagal jūsų veiklą, spalvas ir tekstus</li>
+          <li>Lietuviškas administravimas su jūsų prisijungimu</li>
+          <li>Saugus ryšys (https) ir vieta mūsų serveryje</li>
+          <li>Atsarginės kopijos kiekvieną naktį</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kaip vyksta</h2>
+        <ol class="steps steps-vertical">
+          <li><b>Pokalbis</b><span>Išsiaiškiname, kas jūsų klientai ir ko jie ieško.</span></li>
+          <li><b>Pasiūlymas</b><span>Kaina ir terminas raštu.</span></li>
+          <li><b>Kūrimas</b><span>Svetainę pamatote ir pakoreguojame prieš paleidžiant.</span></li>
+          <li><b>Paleidimas</b><span>Įjungiame ir parodome, kaip ją keisti.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap two-col">
+      <div class="section-head"><h2>Dažni klausimai</h2></div>
+      <Faq items={webFaq} />
+    </div>
+  </section>
+
+  <CtaBand title="Reikia naujos svetainės?" text="Parašykite, kuo užsiimate. Jei turite seną svetainę, pridėkite jos adresą." href="/kontaktai?plan=svetaine" second={{ href: '/pavyzdziai', label: 'Žiūrėti pavyzdį' }} />
+</Base>

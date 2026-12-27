@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ExampleShot from '../components/ExampleShot.astro';
+import { SITE } from '../data/site';
+import { breadcrumbs } from '../lib/seo';
+
+const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Pavyzdžiai', path: '/pavyzdziai' }];
+---
+<Base
+  title="Svetainės pavyzdys, kurį galite išbandyti"
+  description="Veikianti pavyzdinė svetainė: tvarkaraštis, registracija, galerija ir naujienos. Atsidarykite ją telefone ar kompiuteryje ir išbandykite patys."
+  path="/pavyzdziai"
+  jsonld={[breadcrumbs(crumbs, SITE)]}
+>
+  <section class="section page-head">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>Išbandykite patys</h1>
+      <p class="lead">Tai veikianti svetainė, ne paveikslėlis. Studija, jos žmonės ir atsiliepimai išgalvoti: norime parodyti, kaip viskas veikia.</p>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap example">
+      <ExampleShot eager />
+      <div>
+        <h2>Kūrybos studija</h2>
+        <p>Žmonės susiranda užsiėmimą, pamato laisvas vietas ir užsiregistruoja. Studija pati tvarko tvarkaraštį, nuotraukas ir naujienas.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://studija.nodas.lt">Atidaryti svetainę</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap example example-flip">
+      <img class="shot" src="/pavyzdziai/studija-uzsiemimai.jpg" width="1600" height="1000" loading="lazy" alt="Užsiėmimų sąrašas su datomis, kainomis ir laisvomis vietomis">
+      <div>
+        <h2>Registracija be skambučių</h2>
+        <p>Kiekvienas užsiėmimas rodo datą, kainą ir kiek liko vietų. Jei registracijos jums nereikia, šios dalies svetainėje tiesiog nebus.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Norite tokios savo įmonei?" text="Parašykite, kuo užsiimate, ir pasiūlysime, nuo ko pradėti." href="/kontaktai?plan=svetaine" second={{ href: '/svetaines', label: 'Kas įeina' }} />
+</Base>

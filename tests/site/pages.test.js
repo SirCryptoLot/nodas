@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { page, allPages, exists, jsonld, attr, readDist } from './dist.js';
 
-const CORE = ['/', '/iranga', '/diegimas', '/necenzuruoti-modeliai', '/duk', '/privatumas'];
+const CORE = ['/', '/ai', '/svetaines', '/pavyzdziai', '/iranga', '/diegimas', '/necenzuruoti-modeliai', '/duk', '/privatumas'];
 const PRODUCTS = ['dgx-spark', 'ai-kompiuteris-rtx-5090', 'ai-kompiuteris-2x-rtx-5090', 'ai-darbo-stotis-rtx-pro-6000', 'dgx-station'];
 const WARRANTY = 'Įrangai taikoma tiekėjo garantija; garantinius reikalus sutvarkome už jus.';
 const DELIVERY = 'Terminas nurodomas pasiūlyme, priklauso nuo tiekėjo sandėlio.';
@@ -77,13 +77,32 @@ test('duk has FAQPage jsonld with all faq items', () => {
   for (const q of faq.mainEntity) assert.ok(h.includes(q.name.replace(/"/g, '&quot;')) || h.includes(q.name), q.name);
 });
 
-test('home links to iranga, diegimas, skaiciuokle, necenzuruoti-modeliai, kontaktai and has Organization jsonld', () => {
+test('home presents all three services and has Organization jsonld', () => {
   const h = page('/');
   const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
-  for (const href of ['/iranga', '/diegimas', '/skaiciuokle', '/necenzuruoti-modeliai', '/kontaktai']) {
+  for (const href of ['/svetaines', '/pavyzdziai', '/ai', '/iranga', '/kontaktai']) assert.ok(main.includes(`href="${href}`), href);
+  assert.ok(jsonld(h).some((j) => j['@type'] === 'Organization'));
+});
+
+test('examples are labelled as made up and never name a client', () => {
+  for (const p of ['/', '/pavyzdziai']) {
+    const h = page(p);
+    assert.ok(text(h).match(/išgalvot/), p);
+    assert.doesNotMatch(h, /vlado/i, p);
+  }
+  assert.ok(page('/pavyzdziai').includes('href="https://studija.nodas.lt"'));
+});
+
+test('website pages promise no price', () => {
+  for (const p of ['/svetaines', '/pavyzdziai']) assert.doesNotMatch(text(page(p)), /\d ?€/, p);
+});
+
+test('ai page links to iranga, diegimas, skaiciuokle, konfiguratorius, necenzuruoti-modeliai, kontaktai', () => {
+  const h = page('/ai');
+  const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+  for (const href of ['/iranga', '/diegimas', '/skaiciuokle', '/konfiguratorius', '/necenzuruoti-modeliai', '/kontaktai']) {
     assert.ok(main.includes(`href="${href}`), href);
   }
-  assert.ok(jsonld(h).some((j) => j['@type'] === 'Organization'));
 });
 
 test('necenzuruoti page states user responsibility', () => {

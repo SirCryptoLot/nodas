@@ -6,7 +6,7 @@ test('kontaktai has form with all plan options and privacy link', () => {
   const h = page('/kontaktai');
   assert.match(h, /<form[^>]*id="forma"/);
   for (const n of ['name', 'contact', 'plan', 'topic', 'message', 'website']) assert.match(h, new RegExp(`name="${n}"`), n);
-  for (const v of ['idiegimas', 'dgx-spark', 'rtx5090', 'rtx5090x2', 'rtxpro6000', 'dgx-station', 'verslo-serveris', 'palaikymas', 'necenzuruotas', 'nezinau']) {
+  for (const v of ['svetaine', 'idiegimas', 'dgx-spark', 'rtx5090', 'rtx5090x2', 'rtxpro6000', 'dgx-station', 'verslo-serveris', 'palaikymas', 'necenzuruotas', 'nezinau']) {
     assert.match(h, new RegExp(`<option value="${v}"`), v);
   }
   assert.match(h, /id="forma-zinute"[^>]*aria-live="polite"/);

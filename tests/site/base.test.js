@@ -51,7 +51,7 @@ test('no inline script or style', () => {
 
 test('header nav and footer links present', () => {
   const h = page('/');
-  for (const href of ['/iranga', '/diegimas', '/skaiciuokle', '/necenzuruoti-modeliai', '/duk', '/kontaktai', '/privatumas']) {
+  for (const href of ['/svetaines', '/pavyzdziai', '/ai', '/konfiguratorius', '/iranga', '/diegimas', '/skaiciuokle', '/necenzuruoti-modeliai', '/duk', '/kontaktai', '/privatumas']) {
     assert.ok(h.includes(`href="${href}"`), href);
   }
 });

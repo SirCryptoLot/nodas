@@ -1,89 +1,50 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProductCard from '../components/ProductCard.astro';
-import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Calculator from '../components/Calculator.astro';
+import ExampleShot from '../components/ExampleShot.astro';
 import { SITE } from '../data/site';
-import { products } from '../data/catalog';
-import { faq } from '../data/faq';
-import { organization, faqPage } from '../lib/seo';
-import { getCollection } from 'astro:content';
-
-const guides = (await getCollection('gidai')).sort((a, b) => a.data.order - b.data.order);
-
-const featured = ['dgx-spark', 'ai-kompiuteris-rtx-5090', 'ai-darbo-stotis-rtx-pro-6000']
-  .map((s) => products.find((p) => p.slug === s)!);
-const homeFaq = faq.slice(0, 4);
+import { organization } from '../lib/seo';
 ---
 <Base
-  title="nodas · AI įranga ir privataus AI diegimas Lietuvoje"
-  description="NVIDIA DGX, AI kompiuteriai ir privataus AI diegimas Lietuvoje. Įranga, įdiegtas AI, garantija ir palaikymas vienoje vietoje. Duomenys lieka pas jus."
+  title="nodas · Svetainės, privatus AI ir įranga įmonėms"
+  description="Kuriame svetaines, įdiegiame privatų AI ir parduodame jam skirtą įrangą. Nuo pirmo pokalbio iki palaikymo, visoje Lietuvoje."
   path="/"
-  jsonld={[organization(SITE), faqPage(homeFaq)]}
+  jsonld={[organization(SITE)]}
 >
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-grid hero-web">
       <div>
-        <p class="eyebrow">AI įranga ir diegimas Lietuvoje</p>
-        <h1>Jūsų AI.<br>Jūsų serveryje.</h1>
-        <p class="lead">Parduodame AI įrangą nuo DGX Spark iki darbo stočių ir įdiegiame privatų AI. Duomenys niekur neišeina.</p>
+        <h1>Svetainė ir AI jūsų įmonei.</h1>
+        <p class="lead">Sukuriame svetainę, kurią patys lengvai pakeisite. Įdiegiame AI, kuris veikia jūsų kompiuteryje, ir parduodame jam skirtą įrangą.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="/kontaktai">Gauti pasiūlymą</a>
-          <a class="btn btn-secondary" href="/skaiciuokle">Kokio kompiuterio reikia?</a>
+          <a class="btn btn-secondary" href="/pavyzdziai">Žiūrėti pavyzdį</a>
         </div>
       </div>
-      <div class="hero-side">
-        <Calculator compact />
-      </div>
-    </div>
-  </section>
-
-  <section class="strip-trust">
-    <div class="wrap trust-grid">
-      <div><b>Įranga</b><span>DGX, AI kompiuteriai, darbo stotys</span></div>
-      <div><b>Diegimas</b><span>AI įdiegtas ir sukonfigūruotas</span></div>
-      <div><b>Garantija</b><span>Tiekėjo garantiją sutvarkome už jus</span></div>
-      <div><b>Palaikymas</b><span>Atnaujinimai ir pagalba</span></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Ką darome</h2>
-        <p>Viskas, ko reikia privačiam AI: nuo įrangos iki veikiančio modelio jūsų biure ar namuose.</p>
-      </div>
-      <div class="grid grid-3">
-        <a class="card path-card" href="/iranga">
-          <h3>AI įranga</h3>
-          <p>NVIDIA DGX Spark, AI kompiuteriai su RTX 5090, darbo stotys su RTX PRO 6000. Su įdiegtu AI.</p>
-          <span class="arrow">Žiūrėti įrangą →</span>
-        </a>
-        <a class="card path-card" href="/diegimas">
-          <h3>Privataus AI diegimas</h3>
-          <p>Į jūsų arba mūsų įrangą. Paieška įmonės dokumentuose, keli vartotojai, palaikymas.</p>
-          <span class="arrow">Paslaugos ir kainos →</span>
-        </a>
-        <a class="card path-card" href="/necenzuruoti-modeliai">
-          <h3>Necenzūruoti modeliai</h3>
-          <p>Atviri modeliai be platformų filtrų, veikiantys jūsų kompiuteryje.</p>
-          <span class="arrow">Kaip tai veikia →</span>
-        </a>
+      <div>
+        <ExampleShot eager />
+        <p class="small muted shots-note">Mūsų pavyzdinė svetainė. Studija išgalvota.</p>
       </div>
     </div>
   </section>
 
   <section class="section section-soft">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Populiariausia įranga</h2>
-        <p>Kiekvienas įrenginys parduodamas su įdiegtu ir sukonfigūruotu AI.</p>
-      </div>
-      <div class="grid grid-3 scroller">
-        {featured.map((p) => <ProductCard product={p} />)}
-      </div>
-      <p class="more"><a href="/iranga">Visa įranga →</a></p>
+      <h2>Ką darome</h2>
+      <ul class="offers">
+        <li>
+          <h3><a href="/svetaines">Svetainės</a></h3>
+          <p>Nuo vieno puslapio su telefonu ir darbo laiku iki svetainės su registracija ir apmokėjimu. Gerai veikia telefone.</p>
+        </li>
+        <li>
+          <h3><a href="/ai">Privatus AI</a></h3>
+          <p>Kaip ChatGPT, tik jūsų kompiuteryje ar serveryje. Atsako pagal jūsų dokumentus, o duomenys niekur neišeina.</p>
+        </li>
+        <li>
+          <h3><a href="/iranga">AI įranga</a></h3>
+          <p>NVIDIA DGX Spark, AI kompiuteriai ir darbo stotys. Atkeliauja su jau įdiegtu ir sukonfigūruotu AI.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -93,40 +54,13 @@ const homeFaq = faq.slice(0, 4);
         <h2>Kaip vyksta darbas</h2>
       </div>
       <ol class="steps">
-        <li><b>Pokalbis</b><span>Nemokamai išsiaiškiname, ką norite daryti su AI.</span></li>
-        <li><b>Pasiūlymas</b><span>Įranga ir paslaugos su kaina ir terminu.</span></li>
-        <li><b>Įdiegimas</b><span>Paruošiame įrangą, įdiegiame ir sukonfigūruojame AI.</span></li>
+        <li><b>Pokalbis</b><span>Nemokamai išsiaiškiname, ko jums reikia.</span></li>
+        <li><b>Pasiūlymas</b><span>Kaina ir terminas raštu.</span></li>
+        <li><b>Darbas</b><span>Sukuriame svetainę arba įdiegiame AI. Rezultatą pamatote prieš paleidžiant.</span></li>
         <li><b>Apmokymas</b><span>Parodome, kaip naudotis, ir liekame šalia.</span></li>
       </ol>
     </div>
   </section>
 
-  <section class="section section-soft" id="gidai">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Gidai</h2>
-        <p>Viskas apie privatų AI lietuviškai: įranga, kainos, kaip pasirinkti ir kaip naudoti versle.</p>
-      </div>
-      <div class="grid grid-3 guide-list scroller">
-        {guides.map((g) => (
-          <a class="card" href={`/${g.id}`}>
-            <h3>{g.data.h1}</h3>
-            <p>{g.data.short}</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap two-col">
-      <div class="section-head">
-        <h2>Dažni klausimai</h2>
-        <p>Neradote atsakymo? <a href="/duk">Visi klausimai</a> arba <a href="/kontaktai">parašykite mums</a>.</p>
-      </div>
-      <Faq items={homeFaq} />
-    </div>
-  </section>
-
-  <CtaBand />
+  <CtaBand title="Papasakokite, ko reikia" text="Užtenka kelių sakinių. Atsakysime ir pasiūlysime sprendimą su kaina." second={{ href: '/svetaines', label: 'Apie svetaines' }} />
 </Base>

@@ -1,9 +1,10 @@
 ---
-interface Props { title?: string; text?: string; href?: string }
+interface Props { title?: string; text?: string; href?: string; second?: { href: string; label: string } }
 const {
   title = 'Nežinote, nuo ko pradėti?',
   text = 'Papasakokite, ką norite daryti su AI. Atsakysime ir pasiūlysime sprendimą su kaina.',
   href = '/kontaktai',
+  second = { href: '/skaiciuokle', label: 'Kokio kompiuterio reikia?' },
 } = Astro.props;
 ---
 <section class="section">
@@ -15,7 +16,7 @@ const {
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href={href}>Gauti pasiūlymą</a>
-        <a class="btn btn-secondary" href="/skaiciuokle">Kokio kompiuterio reikia?</a>
+        <a class="btn btn-secondary" href={second.href}>{second.label}</a>
       </div>
     </div>
   </div>

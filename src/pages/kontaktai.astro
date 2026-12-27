@@ -8,8 +8,8 @@ import { breadcrumbs, organization } from '../lib/seo';
 const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Kontaktai', path: '/kontaktai' }];
 ---
 <Base
-  title="Kontaktai: gauti pasiūlymą AI įrangai ar diegimui"
-  description="Parašykite, ką norite daryti su AI: atsiųsime pasiūlymą su kaina ir terminu įrangai, privataus AI diegimui ar palaikymui. Pokalbis nemokamas."
+  title="Kontaktai: gauti pasiūlymą svetainei ar AI"
+  description="Parašykite, ko reikia: naujos svetainės, privataus AI ar jam skirtos įrangos. Atsiųsime pasiūlymą su kaina ir terminu. Pokalbis nemokamas."
   path="/kontaktai"
   jsonld={[breadcrumbs(crumbs, SITE), organization(SITE)]}
 >
@@ -18,7 +18,7 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Kontaktai', path: '/ko
       <div>
         <Breadcrumbs items={crumbs} />
         <h1>Gauti pasiūlymą</h1>
-        <p class="lead">Papasakokite, ką norite daryti su AI. Atsiųsime pasiūlymą su kaina ir terminu. Pirmas pokalbis nemokamas.</p>
+        <p class="lead">Papasakokite, ko reikia: svetainės, privataus AI ar įrangos. Atsiųsime pasiūlymą su kaina ir terminu. Pirmas pokalbis nemokamas.</p>
         <dl class="contact-list">
           <dt>El. paštas</dt><dd data-email>{SITE.email}</dd>
           <dt>Telefonas</dt><dd data-phone>{SITE.phone}</dd>

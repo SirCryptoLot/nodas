@@ -46,9 +46,9 @@ test('guides are in sitemap', () => {
   for (const s of SLUGS) assert.ok(maps.includes(`https://nodas.lt/${s}<`), s);
 });
 
-test('home and iranga link the guides', () => {
-  const home = page('/');
-  for (const s of SLUGS) assert.ok(home.includes(`href="/${s}"`), `home → ${s}`);
+test('ai page and iranga link the guides', () => {
+  const home = page('/ai');
+  for (const s of SLUGS) assert.ok(home.includes(`href="/${s}"`), `ai → ${s}`);
   const iranga = page('/iranga');
   for (const s of ['dgx-spark-lietuvoje', 'kokio-kompiuterio-reikia-ai', 'dgx-spark-vs-rtx-5090-vs-mac-studio']) {
     assert.ok(iranga.includes(`href="/${s}"`), `iranga → ${s}`);

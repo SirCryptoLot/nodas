@@ -20,8 +20,8 @@ test('configurator has a mobile result bar with live total and speed', () => {
   assert.match(h, /data-cfg-close/);
 });
 
-test('home guides and featured products are horizontal scrollers', () => {
-  const h = page('/');
+test('ai page guides and featured products are horizontal scrollers', () => {
+  const h = page('/ai');
   assert.ok((h.match(/class="[^"]*\bscroller\b/g) || []).length >= 2);
 });
 
