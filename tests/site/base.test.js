@@ -49,6 +49,15 @@ test('no inline script or style', () => {
   }
 });
 
+test('cookie question is on every page, closed until the script opens it, and can be reopened', () => {
+  for (const p of allPages()) {
+    const h = page(p);
+    assert.match(h, /<section id="slapukai"[^>]*\shidden/, p);
+    assert.match(h, /data-sutinku[\s\S]*data-nesutinku/, p);
+    assert.match(h, /data-slapukai/, p);
+  }
+});
+
 test('header nav and footer links present', () => {
   const h = page('/');
   for (const href of ['/svetaines', '/pavyzdziai', '/ai', '/konfiguratorius', '/iranga', '/diegimas', '/skaiciuokle', '/necenzuruoti-modeliai', '/duk', '/kontaktai', '/privatumas']) {

@@ -1,4 +1,6 @@
 // Užklausos forma: užpildymas iš nuorodos (?plan=, ?tema=) ir siuntimas.
+import { gaEvent } from './consent';
+
 export function initContactForm() {
   const form = document.getElementById('forma') as HTMLFormElement | null;
   if (!form) return;
@@ -43,6 +45,7 @@ export function initContactForm() {
       });
       const body = await r.json().catch(() => ({}));
       if (!r.ok || !body.ok) throw new Error('send');
+      gaEvent('generate_lead');
       const done = document.createElement('p');
       done.className = 'form-done';
       done.setAttribute('role', 'status');

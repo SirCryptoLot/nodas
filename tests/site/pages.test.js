@@ -111,7 +111,7 @@ test('necenzuruoti page states user responsibility', () => {
 
 test('privatumas covers GDPR basics', () => {
   const t = text(page('/privatumas'));
-  for (const s of ['Resend', 'Vercel', '12 mėnesių', 'slapukų', 'Valstybinei duomenų apsaugos inspekcijai']) assert.ok(t.includes(s), s);
+  for (const s of ['Resend', 'Vercel', '12 mėnesių', 'slapukus _ga', 'Google Ireland', '14 mėnesių', 'Valstybinei duomenų apsaugos inspekcijai']) assert.ok(t.includes(s), s);
 });
 
 test('placeholders appear only in footer, kontaktai and privatumas', () => {
