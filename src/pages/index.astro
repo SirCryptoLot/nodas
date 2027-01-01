@@ -3,13 +3,13 @@ import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ExampleShot from '../components/ExampleShot.astro';
 import { SITE } from '../data/site';
-import { organization } from '../lib/seo';
+import { organization, website } from '../lib/seo';
 ---
 <Base
   title="nodas · Svetainės, privatus AI ir įranga įmonėms"
   description="Kuriame svetaines, įdiegiame privatų AI ir parduodame jam skirtą įrangą. Nuo pirmo pokalbio iki palaikymo, visoje Lietuvoje."
   path="/"
-  jsonld={[organization(SITE)]}
+  jsonld={[website(SITE), organization(SITE)]}
 >
   <section class="hero">
     <div class="wrap hero-grid hero-web">

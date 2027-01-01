@@ -1,11 +1,11 @@
 // Visi svetainės kontaktai ir paleidimo jungiklis vienoje vietoje.
-// Prieš paleidimą: įrašykite tikrus duomenis ir pakeiskite indexable į true.
+// Tušti kontaktai svetainėje nerodomi. Prieš atveriant paieškai: įrašykite juos ir pakeiskite indexable į true.
 export const SITE = {
   name: 'nodas',
   url: 'https://nodas.lt',
   indexable: false,
-  email: '[EL. PAŠTAS]',
-  phone: '[TELEFONAS]',
-  rekvizitai: '[REKVIZITAI]',
+  email: '',
+  phone: '',
+  rekvizitai: '',
   areaServed: 'Lietuva',
 };

@@ -13,7 +13,7 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Įranga', path: '/iran
   title="AI įranga: NVIDIA DGX Spark, AI kompiuteriai ir darbo stotys"
   description="NVIDIA DGX Spark, AI kompiuteriai su RTX 5090 ir darbo stotys su RTX PRO 6000. Kiekvienas įrenginys su įdiegtu AI ir pagalba su garantija."
   path="/iranga"
-  jsonld={[breadcrumbs(crumbs, SITE), ...products.map((p) => product(p, SITE))]}
+  jsonld={[breadcrumbs(crumbs, SITE), ...products.filter((p) => p.priceEur !== null).map((p) => product(p, SITE))]}
 >
   <section class="section page-head">
     <div class="wrap">

@@ -12,11 +12,14 @@ interface Props {
   path: string;
   jsonld?: object[];
   ogImage?: string;
+  ogType?: 'website' | 'article';
 }
 
-const { title, description, path, jsonld = [], ogImage = '/og.png' } = Astro.props;
+const { title, description, path, jsonld = [], ogImage = '/og.png', ogType = 'website' } = Astro.props;
 const isHome = path === '/';
-const fullTitle = isHome ? title : `${title} · nodas`;
+// Google nukerpa ilgus pavadinimus, o svetainės vardą parodo pats.
+const fullTitle = isHome || title.length > 52 ? title : `${title} · nodas`;
+const noindex = !SITE.indexable || path === '/404';
 const canonical = SITE.url + (isHome ? '/' : path);
 const ogUrl = SITE.url + ogImage;
 ---
@@ -28,8 +31,8 @@ const ogUrl = SITE.url + ogImage;
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
-  {!SITE.indexable && <meta name="robots" content="noindex, nofollow">}
-  <meta property="og:type" content="website">
+  <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}>
+  <meta property="og:type" content={ogType}>
   <meta property="og:locale" content="lt_LT">
   <meta property="og:site_name" content="nodas">
   <meta property="og:url" content={canonical}>
@@ -38,9 +41,12 @@ const ogUrl = SITE.url + ogImage;
   <meta property="og:image" content={ogUrl}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="nodas: svetainės, privatus AI ir įranga">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   {jsonld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
 </head>
 <body>

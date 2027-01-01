@@ -34,14 +34,14 @@ import { SITE } from '../data/site';
       <div data-placeholders>
         <h4>Kontaktai</h4>
         <ul>
-          <li>{SITE.email}</li>
-          <li>{SITE.phone}</li>
+          {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+          {SITE.phone && <li><a href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`}>{SITE.phone}</a></li>}
           <li><a href="/kontaktai">Užklausos forma</a></li>
         </ul>
       </div>
     </div>
     <div class="legal" data-placeholders>
-      <span>© 2026 nodas · {SITE.rekvizitai}</span>
+      <span>© {new Date().getFullYear()} nodas{SITE.rekvizitai && ` · ${SITE.rekvizitai}`}</span>
       <a href="/privatumas">Privatumo politika</a>
       <button type="button" class="link-btn" data-slapukai>Slapukai</button>
     </div>

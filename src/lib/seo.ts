@@ -1,24 +1,36 @@
 // Struktūrizuoti duomenys (schema.org JSON-LD) Google'ui.
-import type { Product, Service } from '../data/catalog.ts';
+import type { Product } from '../data/catalog.ts';
 
 type Site = { name: string; url: string; email: string; phone: string; areaServed: string };
 
 const country = (site: Site) => ({ '@type': 'Country', name: site.areaServed });
-const ref = (site: Site) => ({ '@type': 'Organization', name: site.name, url: site.url });
+const LOGO = '/logo.png';
+const orgId = (site: Site) => site.url + '/#organization';
+const ref = (site: Site) => ({ '@type': 'Organization', '@id': orgId(site), name: site.name, url: site.url });
 
+/** Kas esame. Tuščių kontaktų į duomenis nededame. */
 export function organization(site: Site): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': orgId(site),
     name: site.name,
     url: site.url,
-    logo: site.url + '/favicon.svg',
-    email: site.email,
-    telephone: site.phone,
+    logo: { '@type': 'ImageObject', url: site.url + LOGO, width: 512, height: 512 },
+    image: site.url + '/og.png',
+    description: 'Svetainės, privatus AI ir jam skirta įranga įmonėms.',
+    ...(site.email && { email: site.email }),
+    ...(site.phone && { telephone: site.phone }),
     areaServed: country(site),
   };
 }
 
+/** Pavadinimas, kurį Google rodo virš rezultato. */
+export function website(site: Site): object {
+  return { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site.url + '/#website', name: site.name, alternateName: 'nodas.lt', url: site.url + '/', inLanguage: 'lt', publisher: { '@id': orgId(site) } };
+}
+
+/** Google prekės be kainos laiko klaida, todėl puslapiai šiuos duomenis deda tik prekėms su kaina. */
 export function product(p: Product, site: Site): object {
   const out: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -26,6 +38,7 @@ export function product(p: Product, site: Site): object {
     name: p.name,
     description: p.short,
     url: `${site.url}/iranga/${p.slug}`,
+    image: site.url + '/og.png',
     brand: { '@type': 'Brand', name: p.slug.startsWith('dgx') ? 'NVIDIA' : site.name },
   };
   if (p.priceEur !== null) {
@@ -40,19 +53,21 @@ export function product(p: Product, site: Site): object {
   return out;
 }
 
-export function service(s: Service, site: Site): object {
-  const offers: Record<string, unknown> = { '@type': 'Offer', price: s.priceFrom, priceCurrency: 'EUR' };
-  if (s.unit) {
-    offers.priceSpecification = { '@type': 'UnitPriceSpecification', price: s.priceFrom, priceCurrency: 'EUR', unitText: 'MONTH' };
-  }
+/** priceFrom yra „nuo“ kaina, todėl ji rašoma kaip mažiausia, o ne tiksli. */
+export function service(s: { name: string; short: string; priceFrom?: number; unit?: string; path?: string }, site: Site): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: s.name,
     description: s.short,
+    ...(s.path && { url: site.url + s.path }),
     provider: ref(site),
     areaServed: country(site),
-    offers,
+    ...(s.priceFrom !== undefined && { offers: {
+      '@type': 'Offer',
+      priceCurrency: 'EUR',
+      priceSpecification: { '@type': s.unit ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: s.priceFrom, priceCurrency: 'EUR', ...(s.unit && { unitText: 'MONTH' }) },
+    } }),
   };
 }
 
@@ -88,7 +103,7 @@ export function article(a: { title: string; description: string; path: string; d
     mainEntityOfPage: site.url + a.path,
     inLanguage: 'lt',
     author: ref(site),
-    publisher: { ...ref(site), logo: { '@type': 'ImageObject', url: site.url + '/favicon.svg' } },
+    publisher: { ...ref(site), logo: { '@type': 'ImageObject', url: site.url + LOGO } },
     image: site.url + '/og.png',
   };
 }

@@ -9,6 +9,8 @@ test('organization serves Lithuania', () => {
   assert.equal(o['@type'], 'Organization');
   assert.equal(o.url, 'https://nodas.lt');
   assert.equal(o.areaServed.name, 'Lietuva');
+  const bare: any = organization({ ...SITE, email: '', phone: '' });
+  assert.ok(!('email' in bare) && !('telephone' in bare));
 });
 
 test('product jsonld omits offers when price is null', () => {
@@ -30,8 +32,8 @@ test('service jsonld monthly unit', () => {
   assert.equal(monthly['@type'], 'Service');
   assert.equal(monthly.offers.priceSpecification.unitText, 'MONTH');
   const once: any = service(services.find((s) => s.slug === 'idiegimas')!, SITE);
-  assert.equal(once.offers.price, 149);
-  assert.equal(once.offers.priceSpecification, undefined);
+  assert.equal(once.offers.priceSpecification.minPrice, 149);
+  assert.equal(once.offers.priceSpecification.unitText, undefined);
 });
 
 test('faqPage maps q/a to Question/acceptedAnswer', () => {

@@ -54,10 +54,11 @@ export function initContactForm() {
       form.replaceWith(done);
       done.focus();
     } catch {
-      const email = document.querySelector('[data-email]')?.textContent ?? '';
-      const phone = document.querySelector('[data-phone]')?.textContent ?? '';
+      const email = document.querySelector('[data-email]')?.textContent;
+      const phone = document.querySelector('[data-phone]')?.textContent;
+      const other = [email && `parašykite ${email}`, phone && `skambinkite ${phone}`].filter(Boolean).join(' arba ');
       status.className = 'form-status err';
-      status.textContent = `Nepavyko išsiųsti. Parašykite ${email} arba skambinkite ${phone}.`;
+      status.textContent = `Nepavyko išsiųsti. Pabandykite dar kartą${other ? ` arba ${other}` : ''}.`;
       btn.disabled = false;
       btn.textContent = label;
       sending = false;

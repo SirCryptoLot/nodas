@@ -43,11 +43,10 @@ test('exactly one h1 per page', () => {
   }
 });
 
-test('product pages exist for every catalog product with Product + BreadcrumbList jsonld', () => {
+test('product pages exist for every catalog product with BreadcrumbList jsonld', () => {
   for (const slug of PRODUCTS) {
     const h = page(`/iranga/${slug}`);
     const types = jsonld(h).map((j) => j['@type']);
-    assert.ok(types.includes('Product'), slug);
     assert.ok(types.includes('BreadcrumbList'), slug);
     assert.match(h, new RegExp(`href="/kontaktai\\?plan=`), `${slug} CTA`);
   }
@@ -114,14 +113,8 @@ test('privatumas covers GDPR basics', () => {
   for (const s of ['Resend', 'Vercel', '12 mėnesių', 'slapukus _ga', 'Google Ireland', '14 mėnesių', 'Valstybinei duomenų apsaugos inspekcijai']) assert.ok(t.includes(s), s);
 });
 
-test('placeholders appear only in footer, kontaktai and privatumas', () => {
-  for (const p of allPages()) {
-    if (p === '/kontaktai' || p === '/privatumas') continue;
-    const h = page(p);
-    const noFooter = h.slice(0, h.indexOf('<footer')) + h.slice(h.indexOf('</footer>'));
-    const body = noFooter.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
-    for (const ph of PLACEHOLDERS) assert.ok(!body.includes(ph), `${p} contains ${ph} outside footer`);
-  }
+test('no contact placeholder is ever shown', () => {
+  for (const p of allPages()) for (const ph of PLACEHOLDERS) assert.ok(!page(p).includes(ph), `${p} contains ${ph}`);
 });
 
 test('404 page exists and is not in sitemap', () => {

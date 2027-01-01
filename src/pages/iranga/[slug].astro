@@ -19,7 +19,7 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Įranga', path: '/iran
 const cta = `/kontaktai?plan=${p.deviceId}&tema=${encodeURIComponent(p.name)}`;
 const description = `${p.name} Lietuvoje su įdiegtu privačiu AI. ${p.short}`.slice(0, 165);
 ---
-<Base title={`${p.name}: kaina, specifikacijos, įdiegimas`} description={description} path={path} jsonld={[product(p, SITE), breadcrumbs(crumbs, SITE)]}>
+<Base title={`${p.name}: kaina, specifikacijos, įdiegimas`} description={description} path={path} jsonld={[...(p.priceEur !== null ? [product(p, SITE)] : []), breadcrumbs(crumbs, SITE)]}>
   <section class="section page-head">
     <div class="wrap product-grid">
       <div>

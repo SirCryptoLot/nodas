@@ -3,6 +3,14 @@
   "buildCommand": "astro build",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/web-remontas", "destination": "/svetaines", "permanent": true },
+    { "source": "/web-spa", "destination": "/svetaines", "permanent": true },
+    { "source": "/blog", "destination": "/ai", "permanent": true },
+    { "source": "/parduotuve", "destination": "/iranga", "permanent": true },
+    { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

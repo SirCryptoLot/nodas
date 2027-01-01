@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../data/site';
 import { breadcrumbs } from '../lib/seo';
 
+const contacts = [SITE.email, SITE.phone].filter(Boolean).join(', ');
 const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Privatumo politika', path: '/privatumas' }];
 ---
 <Base
@@ -17,7 +18,7 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Privatumo politika', p
       <Breadcrumbs items={crumbs} />
       <h1>Privatumo politika</h1>
       <h2>Kas tvarko duomenis</h2>
-      <p>{SITE.rekvizitai}. Kontaktai: {SITE.email}, {SITE.phone}.</p>
+      <p>{SITE.rekvizitai || 'nodas.lt'}. {contacts ? `Kontaktai: ${contacts}.` : <a href="/kontaktai">Parašykite mums per užklausos formą.</a>}</p>
       <h2>Kokius duomenis renkame</h2>
       <p>Tik tai, ką įrašote užklausos formoje: vardą, el. paštą arba telefoną, pasirinktą produktą ar paslaugą, temą ir žinutę.</p>
       <h2>Kam naudojame</h2>
@@ -30,7 +31,7 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Privatumo politika', p
       <p>Jei paspaudžiate „Sutinku“, įkeliame Google Analytics (Google Ireland Limited). Ji įrašo slapukus _ga ir _ga_* (iki 2 metų) ir renka apsilankymo duomenis: aplankytus puslapius, iš kur atėjote, įrenginio tipą ir apytikslę vietovę. Duomenis naudojame tik lankomumui suprasti, reklamai jų nenaudojame. Google gali juos tvarkyti ir už ES ribų. Duomenis apie atskirus apsilankymus Google saugo iki 14 mėnesių.</p>
       <p>Pagrindas: jūsų sutikimas (BDAR 6 str. 1 d. a p.). Jei nesutinkate, iš Google nieko neįkeliame. Pasirinkimą įsimename jūsų naršyklėje metams, o pakeisti jį galite bet kada, paspaudę „Slapukai“ puslapio apačioje. Šriftai laikomi pačioje svetainėje.</p>
       <h2>Jūsų teisės</h2>
-      <p>Galite prašyti parodyti, ištaisyti ar ištrinti savo duomenis: parašykite {SITE.email}. Taip pat turite teisę pateikti skundą Valstybinei duomenų apsaugos inspekcijai (vdai.lrv.lt).</p>
+      <p>Galite prašyti parodyti, ištaisyti ar ištrinti savo duomenis: {SITE.email ? `parašykite ${SITE.email}` : <a href="/kontaktai">parašykite per užklausos formą</a>}. Taip pat turite teisę pateikti skundą Valstybinei duomenų apsaugos inspekcijai (vdai.lrv.lt).</p>
     </div>
   </section>
 </Base>

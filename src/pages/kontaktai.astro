@@ -20,9 +20,9 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Kontaktai', path: '/ko
         <h1>Gauti pasiūlymą</h1>
         <p class="lead">Papasakokite, ko reikia: svetainės, privataus AI ar įrangos. Atsiųsime pasiūlymą su kaina ir terminu. Pirmas pokalbis nemokamas.</p>
         <dl class="contact-list">
-          <dt>El. paštas</dt><dd data-email>{SITE.email}</dd>
-          <dt>Telefonas</dt><dd data-phone>{SITE.phone}</dd>
-          <dt>Rekvizitai</dt><dd>{SITE.rekvizitai}</dd>
+          {SITE.email && <><dt>El. paštas</dt><dd data-email><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></>}
+          {SITE.phone && <><dt>Telefonas</dt><dd data-phone><a href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`}>{SITE.phone}</a></dd></>}
+          {SITE.rekvizitai && <><dt>Rekvizitai</dt><dd>{SITE.rekvizitai}</dd></>}
           <dt>Aptarnaujame</dt><dd>Visą Lietuvą</dd>
         </dl>
       </div>

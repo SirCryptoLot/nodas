@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { SITE } from '../../src/data/site.ts';
 import { page } from './dist.js';
 
 test('kontaktai has form with all plan options and privacy link', () => {
@@ -14,12 +15,11 @@ test('kontaktai has form with all plan options and privacy link', () => {
   assert.ok(h.includes('Jūsų duomenis naudosime tik atsakyti į užklausą'));
 });
 
-test('kontaktai shows contact placeholders from SITE and ContactPage jsonld', () => {
-  const h = page('/kontaktai');
-  const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
-  assert.ok(main.includes('[EL. PAŠTAS]') && main.includes('[TELEFONAS]'));
-  assert.match(main, /data-email/);
-  assert.match(main, /data-phone/);
+test('kontaktai shows only the contacts that are filled in', () => {
+  const main = page('/kontaktai').split('<main')[1].split('</main>')[0];
+  assert.equal(/data-email/.test(main), SITE.email !== '');
+  assert.equal(/data-phone/.test(main), SITE.phone !== '');
+  assert.ok(main.includes('Visą Lietuvą'));
 });
 
 test('form posts to the API even without JavaScript (no GET with personal data)', () => {
