@@ -1,4 +1,4 @@
-// Paslaugos, jų kainos ir skaičiuoklės modeliai vienoje vietoje. Kainos su PVM.
+// Paslaugos, jų kainos ir skaičiuoklės modeliai vienoje vietoje. Kainos galutinės.
 
 export type ModelPreset = { id: string; label: string; paramsB: number; activeB: number; sizeGB: number; example: string; hint: string };
 

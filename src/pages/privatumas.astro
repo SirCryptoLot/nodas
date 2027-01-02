@@ -18,7 +18,7 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Privatumo politika', p
       <Breadcrumbs items={crumbs} />
       <h1>Privatumo politika</h1>
       <h2>Kas tvarko duomenis</h2>
-      <p>{SITE.rekvizitai || 'nodas.lt'}. {contacts ? `Kontaktai: ${contacts}.` : <a href="/kontaktai">Parašykite mums per užklausos formą.</a>}</p>
+      <p>nodas.lt{SITE.rekvizitai && `, ${SITE.rekvizitai.toLowerCase()}`}. {contacts ? `Kontaktai: ${contacts}.` : <a href="/kontaktai">Parašykite mums per užklausos formą.</a>}</p>
       <h2>Kokius duomenis renkame</h2>
       <p>Tik tai, ką įrašote užklausos formoje: vardą, el. paštą arba telefoną, pasirinktą paslaugą, temą ir žinutę.</p>
       <h2>Kam naudojame</h2>

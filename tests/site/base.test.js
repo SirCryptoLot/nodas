@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { page, allPages, distFiles, readDist, attr } from './dist.js';
+import { SITE } from '../../src/data/site.ts';
 
 test('home has lang lt, title, description, canonical https://nodas.lt/', () => {
   const h = page('/');
@@ -10,9 +11,10 @@ test('home has lang lt, title, description, canonical https://nodas.lt/', () => 
   assert.equal(attr(h, /<link rel="canonical" href="([^"]+)"/), 'https://nodas.lt/');
 });
 
-test('noindex on every page while SITE.indexable is false', () => {
+test('only 404 is hidden from search once SITE.indexable is true', () => {
   for (const p of allPages()) {
-    assert.match(page(p), /<meta name="robots" content="noindex, nofollow">/, p);
+    assert.match(page(p), /<meta name="robots" content="/, p);
+    assert.equal(/content="noindex, nofollow"/.test(page(p)), !SITE.indexable || p === '/404', p);
   }
 });
 

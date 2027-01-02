@@ -106,7 +106,7 @@ test('every "nuo N €" on any page is a current catalog service price', () => {
 test('service pages show their price on the page and in the schema', () => {
   for (const [p, price, min, n] of [['/svetainiu-remontas', 'nuo 39 €', 39, 1], ['/svetainiu-prieziura', 'nuo 29 €/mėn.', 29, 1], ['/diegimas', 'nuo 149 €', 149, 3]]) {
     const t = text(page(p));
-    assert.ok(t.includes(price) && t.includes('su PVM'), p);
+    assert.ok(t.includes(price) && t.includes('galutin'), p);
     const found = jsonld(page(p)).filter((j) => j['@type'] === 'Service');
     assert.equal(found.length, n, p);
     assert.equal(found[0].offers.priceSpecification.minPrice, min, p);

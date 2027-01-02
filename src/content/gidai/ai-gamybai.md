@@ -59,7 +59,7 @@ Priklauso nuo to, kiek darbuotojų naudosis AI ir kiek yra dokumentų. Mažesnei
 - **Paieška dokumentuose ir keli vartotojai:** kainą nurodome pasiūlyme, nes ji priklauso nuo darbų.
 - **Palaikymas verslui:** {{kaina:palaikymas-verslui}}
 
-Kainos su PVM. Plačiau: [AI diegimas ir palaikymas](/diegimas).
+Kainos galutinės. Plačiau: [AI diegimas ir palaikymas](/diegimas).
 
 ## Dažni klausimai
 

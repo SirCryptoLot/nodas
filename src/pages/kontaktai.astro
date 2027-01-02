@@ -22,8 +22,8 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Kontaktai', path: '/ko
         <dl class="contact-list">
           {SITE.email && <><dt>El. paštas</dt><dd data-email><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></>}
           {SITE.phone && <><dt>Telefonas</dt><dd data-phone><a href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`}>{SITE.phone}</a></dd></>}
-          {SITE.rekvizitai && <><dt>Rekvizitai</dt><dd>{SITE.rekvizitai}</dd></>}
-          <dt>Aptarnaujame</dt><dd>Visą Lietuvą</dd>
+          {SITE.rekvizitai && <><dt>Veiklos forma</dt><dd>{SITE.rekvizitai}</dd></>}
+          <dt>Kur dirbame</dt><dd>Nuotoliu, visoje Lietuvoje</dd>
         </dl>
       </div>
       <div class="card">

@@ -63,7 +63,7 @@ Visa tai sukonfigūruojame diegimo metu.
 - **Įdiegimas į turimą kompiuterį:** {{kaina:idiegimas}}.
 - **Palaikymas verslui:** {{kaina:palaikymas-verslui}}
 
-Kainos su PVM. Plačiau: [AI diegimas ir palaikymas](/diegimas).
+Kainos galutinės. Plačiau: [AI diegimas ir palaikymas](/diegimas).
 
 ## Dažni klausimai
 

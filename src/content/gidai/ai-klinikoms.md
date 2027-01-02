@@ -63,7 +63,7 @@ Mažai klinikai dažnai užtenka vieno galingo kompiuterio su gera vaizdo plokš
 - **Įdiegimas į turimą kompiuterį:** {{kaina:idiegimas}}.
 - **Palaikymas verslui:** {{kaina:palaikymas-verslui}}
 
-Kainos su PVM. Plačiau: [AI diegimas ir palaikymas](/diegimas).
+Kainos galutinės. Plačiau: [AI diegimas ir palaikymas](/diegimas).
 
 ## Dažni klausimai
 

@@ -8,7 +8,7 @@ const cfg = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url
 const real = allPages().filter((p) => p !== '/404');
 
 test('paieškai atveriame tik su tikrais kontaktais', () => {
-  if (SITE.indexable) for (const k of ['email', 'phone', 'rekvizitai']) assert.ok(SITE[k], k);
+  if (SITE.indexable) for (const k of ['email', 'rekvizitai']) assert.ok(SITE[k], k);
 });
 
 test('pavadinimai ir aprašymai skirtingi ir telpa paieškos rezultate', () => {

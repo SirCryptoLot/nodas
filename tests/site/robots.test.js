@@ -1,12 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readDist, distFiles } from './dist.js';
+import { SITE } from '../../src/data/site.ts';
 
-test('robots disallows all while not indexable', () => {
+test('robots follows SITE.indexable and names the sitemap', () => {
   const r = readDist('robots.txt');
-  assert.match(r, /User-agent: \*/);
-  assert.match(r, /Disallow: \//);
-  assert.doesNotMatch(r, /Allow: \/\n/);
+  if (SITE.indexable) {
+    assert.match(r, /Allow: \/\n/);
+    assert.doesNotMatch(r, /Disallow/);
+    assert.match(r, /Sitemap: https:\/\/nodas\.lt\/sitemap-index\.xml/);
+  } else assert.match(r, /Disallow: \/\n/);
 });
 
 test('sitemap lists home and excludes 404', () => {

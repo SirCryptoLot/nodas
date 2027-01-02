@@ -1,11 +1,11 @@
 // Visi svetainės kontaktai ir paleidimo jungiklis vienoje vietoje.
-// Tušti kontaktai svetainėje nerodomi. Prieš atveriant paieškai: įrašykite juos ir pakeiskite indexable į true.
+// Tušti kontaktai svetainėje nerodomi. indexable: false paslepia svetainę nuo paieškos.
 export const SITE = {
   name: 'nodas',
   url: 'https://nodas.lt',
-  indexable: false,
-  email: '',
+  indexable: true,
+  email: 'nodaslt@gmail.com',
   phone: '',
-  rekvizitai: '',
+  rekvizitai: 'Individuali veikla',
   areaServed: 'Lietuva',
 };

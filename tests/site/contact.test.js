@@ -19,7 +19,7 @@ test('kontaktai shows only the contacts that are filled in', () => {
   const main = page('/kontaktai').split('<main')[1].split('</main>')[0];
   assert.equal(/data-email/.test(main), SITE.email !== '');
   assert.equal(/data-phone/.test(main), SITE.phone !== '');
-  assert.ok(main.includes('Visą Lietuvą'));
+  assert.ok(main.includes('visoje Lietuvoje'));
 });
 
 test('form posts to the API even without JavaScript (no GET with personal data)', () => {

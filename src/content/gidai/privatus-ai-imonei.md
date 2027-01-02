@@ -43,7 +43,7 @@ Privatus AI nepakeičia visų debesų įrankių, bet leidžia **jautrius darbus 
 
 ## Kiek kainuoja
 
-Mūsų kainos su PVM:
+Mūsų kainos:
 
 - **AI įdiegimas į jūsų turimą kompiuterį:** {{kaina:idiegimas}}.
 - **Paieška dokumentuose ir keli vartotojai:** kainą nurodome pasiūlyme, nes ji priklauso nuo darbų.

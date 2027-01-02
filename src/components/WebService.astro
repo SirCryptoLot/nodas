@@ -27,7 +27,7 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Svetainės', path: '/s
       <Breadcrumbs items={crumbs} />
       <h1>{t.h1}</h1>
       <p class="lead">{t.lead}</p>
-      <p class="service-price"><Price eur={s.priceFrom} monthly={!!s.unit} vat /></p>
+      <p class="service-price"><Price eur={s.priceFrom} monthly={!!s.unit} /> <span class="vat">kaina galutinė</span></p>
       <div class="btn-row">
         <a class="btn btn-primary" href={href}>{t.cta}</a>
         <a class="btn btn-secondary" href={t.other.href}>{t.other.label}</a>
