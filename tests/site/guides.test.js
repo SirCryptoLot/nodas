@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { page, exists, jsonld, allPages, distFiles, readDist } from './dist.js';
 
 const SLUGS = [
-  'dgx-spark-lietuvoje', 'dgx-station', 'kokio-kompiuterio-reikia-ai', 'dgx-spark-vs-rtx-5090-vs-mac-studio',
+  'kokio-kompiuterio-reikia-ai',
   'privatus-ai-imonei', 'chatgpt-alternatyva-be-debesies', 'ai-buhalterijai', 'ai-teisininkams', 'ai-klinikoms',
   'ai-gamybai', 'necenzuruoti-ai-modeliai', 'lietuviskas-ai-lokaliai', 'di-aktas-imonei',
 ];
@@ -14,7 +14,7 @@ const article = (h) => {
 };
 const words = (h) => h.replace(/<[^>]+>/g, ' ').split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
 
-test('all 13 guides built', () => {
+test('all 10 guides built', () => {
   for (const s of SLUGS) assert.ok(exists('/' + s), s);
 });
 
@@ -34,10 +34,10 @@ test('each guide has Article jsonld and one h1', () => {
   }
 });
 
-test('each guide links to /skaiciuokle or /iranga or /kontaktai from its body', () => {
+test('each guide links to /skaiciuokle or /kontaktai from its body', () => {
   for (const s of SLUGS) {
     const a = article(page('/' + s));
-    assert.match(a, /href="\/(skaiciuokle|iranga|kontaktai)/, s);
+    assert.match(a, /href="\/(skaiciuokle|kontaktai)/, s);
   }
 });
 
@@ -46,13 +46,9 @@ test('guides are in sitemap', () => {
   for (const s of SLUGS) assert.ok(maps.includes(`https://nodas.lt/${s}<`), s);
 });
 
-test('ai page and iranga link the guides', () => {
+test('ai page links the guides', () => {
   const home = page('/ai');
   for (const s of SLUGS) assert.ok(home.includes(`href="/${s}"`), `ai → ${s}`);
-  const iranga = page('/iranga');
-  for (const s of ['dgx-spark-lietuvoje', 'kokio-kompiuterio-reikia-ai', 'dgx-spark-vs-rtx-5090-vs-mac-studio']) {
-    assert.ok(iranga.includes(`href="/${s}"`), `iranga → ${s}`);
-  }
 });
 
 test('no guide links to a non-existent internal path', () => {

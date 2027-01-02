@@ -1,15 +1,12 @@
 ---
 import { models } from '../data/catalog';
-import { calcView, rowStatus } from '../lib/calcView';
+import { calcView, rowStatus } from '../lib/calc';
 
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 
 const START = { model: '32b', tps: 20, users: 1 };
-const v = calcView(START.model, START.tps, START.users, compact);
-const spec = (s: Record<string, string | undefined>) => [
-  ['Vaizdo plokštė', s.gpu], ['Procesorius', s.cpu], ['Atmintis', s.ram], ['Diskas', s.disk], ['Maitinimas', s.psu],
-].filter(([, val]) => val) as [string, string][];
+const v = calcView(START.model, START.tps, START.users);
 ---
 <div class={`calc card${compact ? ' calc-compact' : ''}`} data-calc data-compact={compact ? 'true' : undefined}>
   <form class="calc-controls">
@@ -45,13 +42,13 @@ const spec = (s: Record<string, string | undefined>) => [
   <p class="calc-memory">Modeliui reikia apie <b data-out="memory">{v.memory}</b> GB atminties.</p>
 
   <table class="calc-table">
-    <caption class="visually-hidden">Įrangos palyginimas</caption>
+    <caption class="visually-hidden">Vaizdo plokščių palyginimas</caption>
     <tbody data-out="rows">
       {v.rows.map((r) => {
         const st = rowStatus(r);
         return (
-          <tr class={r.device.id === v.rec.device.id ? 'is-rec' : undefined}>
-            <th scope="row">{r.device.name}{!r.device.sold && <span class="tag">tik palyginimui</span>}</th>
+          <tr class={r.device.id === v.best?.id ? 'is-rec' : undefined}>
+            <th scope="row">{r.device.name}</th>
             <td class={st.cls}>{st.text}</td>
           </tr>
         );
@@ -60,17 +57,11 @@ const spec = (s: Record<string, string | undefined>) => [
   </table>
 
   <div class="calc-rec" aria-live="polite">
-    <p class="eyebrow">Rekomenduojame</p>
-    <h3 data-out="rec-name">{v.rec.device.name}</h3>
-    <p class="calc-price" data-out="rec-price">{v.priceText}</p>
-    <p class="small muted" data-out="rec-note">{v.note}</p>
-    {!compact && (
-      <dl class="specs" data-out="rec-spec">
-        {spec(v.rec.device.spec).map(([k, val]) => <><dt>{k}</dt><dd>{val}</dd></>)}
-      </dl>
-    )}
+    <p class="small muted">Užtektų</p>
+    <h3 data-out="result">{v.result}</h3>
+    <p class="small muted" data-out="note">{v.note}</p>
     <div class="btn-row">
-      <a class="btn btn-primary" data-out="cta" href={v.cta}>Gauti pasiūlymą šiai konfigūracijai</a>
+      <a class="btn btn-primary" data-out="cta" href={v.cta}>Paklausti, ar tiks mano kompiuteris</a>
       {compact && <a class="btn btn-secondary" href="/skaiciuokle">Plačiau</a>}
     </div>
   </div>

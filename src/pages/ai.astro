@@ -1,37 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProductCard from '../components/ProductCard.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Calculator from '../components/Calculator.astro';
 import { SITE } from '../data/site';
-import { products } from '../data/catalog';
+import { priceText } from '../data/catalog';
 import { faq } from '../data/faq';
 import { breadcrumbs, faqPage } from '../lib/seo';
 import { getCollection } from 'astro:content';
 
 const guides = (await getCollection('gidai')).sort((a, b) => a.data.order - b.data.order);
 
-const featured = ['dgx-spark', 'ai-kompiuteris-rtx-5090', 'ai-darbo-stotis-rtx-pro-6000']
-  .map((s) => products.find((p) => p.slug === s)!);
 const homeFaq = faq.slice(0, 4);
 const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Privatus AI', path: '/ai' }];
 ---
 <Base
-  title="Privatus AI: įranga ir diegimas Lietuvoje"
-  description="NVIDIA DGX, AI kompiuteriai ir privataus AI diegimas Lietuvoje. Įranga, įdiegtas AI, garantija ir palaikymas vienoje vietoje. Duomenys lieka pas jus."
+  title="Privatus AI: diegimas ir konfigūravimas"
+  description="Įdiegiame ir sukonfigūruojame privatų AI jūsų kompiuteryje ar serveryje: paieška dokumentuose, keli vartotojai, palaikymas. Duomenys lieka pas jus."
   path="/ai"
   jsonld={[breadcrumbs(crumbs, SITE), faqPage(homeFaq)]}
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">AI įranga ir diegimas Lietuvoje</p>
-        <h1>Jūsų AI.<br>Jūsų serveryje.</h1>
-        <p class="lead">Parduodame AI įrangą nuo DGX Spark iki darbo stočių ir įdiegiame privatų AI. Duomenys niekur neišeina.</p>
+        <p class="eyebrow">AI diegimas visoje Lietuvoje</p>
+        <h1>Jūsų AI.<br>Jūsų kompiuteryje.</h1>
+        <p class="lead">Įdiegiame ir sukonfigūruojame privatų AI, kuris atsako pagal jūsų dokumentus. Duomenys niekur neišeina. Kaina {priceText('idiegimas')}.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="/kontaktai">Gauti pasiūlymą</a>
-          <a class="btn btn-secondary" href="/skaiciuokle">Kokio kompiuterio reikia?</a>
+          <a class="btn btn-secondary" href="/skaiciuokle">Ar tiks mano kompiuteris?</a>
         </div>
       </div>
       <div class="hero-side">
@@ -42,9 +39,9 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Privatus AI', path: '/
 
   <section class="strip-trust">
     <div class="wrap trust-grid">
-      <div><b>Įranga</b><span>DGX, AI kompiuteriai, darbo stotys</span></div>
+      <div><b>Patikra</b><span>Ar tiks jūsų kompiuteris, pasakome nemokamai</span></div>
       <div><b>Diegimas</b><span>AI įdiegtas ir sukonfigūruotas</span></div>
-      <div><b>Garantija</b><span>Tiekėjo garantiją sutvarkome už jus</span></div>
+      <div><b>Apmokymas</b><span>Parodome, kaip naudotis</span></div>
       <div><b>Palaikymas</b><span>Atnaujinimai ir pagalba</span></div>
     </div>
   </section>
@@ -53,18 +50,18 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Privatus AI', path: '/
     <div class="wrap">
       <div class="section-head">
         <h2>Ko reikia privačiam AI</h2>
-        <p>Nuo įrangos iki veikiančio modelio jūsų biure ar namuose. Sistemą galite susidėlioti ir patys <a href="/konfiguratorius">konfigūratoriuje</a>.</p>
+        <p>Kompiuterio su gera vaizdo plokšte, tinkamo modelio ir sukonfigūruotos sistemos. Kompiuterį turite jūs, kita padarome mes.</p>
       </div>
       <div class="grid grid-3">
-        <a class="card path-card" href="/iranga">
-          <h3>AI įranga</h3>
-          <p>NVIDIA DGX Spark, AI kompiuteriai su RTX 5090, darbo stotys su RTX PRO 6000. Su įdiegtu AI.</p>
-          <span class="arrow">Žiūrėti įrangą →</span>
-        </a>
         <a class="card path-card" href="/diegimas">
           <h3>Privataus AI diegimas</h3>
-          <p>Į jūsų arba mūsų įrangą. Paieška įmonės dokumentuose, keli vartotojai, palaikymas.</p>
+          <p>Jūsų kompiuteryje ar serveryje. Paieška įmonės dokumentuose, keli vartotojai, palaikymas.</p>
           <span class="arrow">Paslaugos ir kainos →</span>
+        </a>
+        <a class="card path-card" href="/skaiciuokle">
+          <h3>Ar tiks jūsų kompiuteris?</h3>
+          <p>Pasirinkite modelio dydį ir pamatysite, kiek atminties jam reikia.</p>
+          <span class="arrow">Atidaryti skaičiuoklę →</span>
         </a>
         <a class="card path-card" href="/necenzuruoti-modeliai">
           <h3>Necenzūruoti modeliai</h3>
@@ -75,19 +72,6 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Privatus AI', path: '/
     </div>
   </section>
 
-  <section class="section section-soft">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Populiariausia įranga</h2>
-        <p>Kiekvienas įrenginys parduodamas su įdiegtu ir sukonfigūruotu AI.</p>
-      </div>
-      <div class="grid grid-3 scroller">
-        {featured.map((p) => <ProductCard product={p} />)}
-      </div>
-      <p class="more"><a href="/iranga">Visa įranga →</a></p>
-    </div>
-  </section>
-
   <section class="section">
     <div class="wrap">
       <div class="section-head">
@@ -95,8 +79,8 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Privatus AI', path: '/
       </div>
       <ol class="steps">
         <li><b>Pokalbis</b><span>Nemokamai išsiaiškiname, ką norite daryti su AI.</span></li>
-        <li><b>Pasiūlymas</b><span>Įranga ir paslaugos su kaina ir terminu.</span></li>
-        <li><b>Įdiegimas</b><span>Paruošiame įrangą, įdiegiame ir sukonfigūruojame AI.</span></li>
+        <li><b>Pasiūlymas</b><span>Darbai, kaina ir terminas raštu.</span></li>
+        <li><b>Įdiegimas</b><span>Įdiegiame ir sukonfigūruojame AI.</span></li>
         <li><b>Apmokymas</b><span>Parodome, kaip naudotis, ir liekame šalia.</span></li>
       </ol>
     </div>
@@ -106,7 +90,7 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Privatus AI', path: '/
     <div class="wrap">
       <div class="section-head">
         <h2>Gidai</h2>
-        <p>Viskas apie privatų AI lietuviškai: įranga, kainos, kaip pasirinkti ir kaip naudoti versle.</p>
+        <p>Viskas apie privatų AI lietuviškai: kokio kompiuterio reikia, kaip pasirinkti modelį ir kaip naudoti versle.</p>
       </div>
       <div class="grid grid-3 guide-list scroller">
         {guides.map((g) => (

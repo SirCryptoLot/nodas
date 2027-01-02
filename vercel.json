@@ -5,10 +5,16 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/web-remontas", "destination": "/svetaines", "permanent": true },
-    { "source": "/web-spa", "destination": "/svetaines", "permanent": true },
+    { "source": "/web-remontas", "destination": "/svetainiu-remontas", "permanent": true },
+    { "source": "/web-spa", "destination": "/svetainiu-prieziura", "permanent": true },
     { "source": "/blog", "destination": "/ai", "permanent": true },
-    { "source": "/parduotuve", "destination": "/iranga", "permanent": true },
+    { "source": "/parduotuve", "destination": "/ai", "permanent": true },
+    { "source": "/iranga", "destination": "/ai", "permanent": true },
+    { "source": "/iranga/:slug", "destination": "/ai", "permanent": true },
+    { "source": "/konfiguratorius", "destination": "/ai", "permanent": true },
+    { "source": "/dgx-spark-lietuvoje", "destination": "/ai", "permanent": true },
+    { "source": "/dgx-station", "destination": "/ai", "permanent": true },
+    { "source": "/dgx-spark-vs-rtx-5090-vs-mac-studio", "destination": "/ai", "permanent": true },
     { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true }
   ],
   "headers": [

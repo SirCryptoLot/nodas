@@ -2,7 +2,7 @@
 title: "Privatus AI įmonei: lokalaus LLM diegimas žingsnis po žingsnio"
 h1: "Privatus AI įmonei"
 description: "Kaip įmonė gali turėti savo AI, kuris veikia biure ir nesiunčia duomenų į debesį: ką tai duoda, ko reikia, kiek kainuoja ir kaip vyksta diegimas."
-date: "2026-11-05"
+date: "2027-01-02"
 short: "Kaip įmonei turėti savo AI, kuris veikia biure."
 order: 5
 related: ["/chatgpt-alternatyva-be-debesies", "/di-aktas-imonei", "/kokio-kompiuterio-reikia-ai"]
@@ -46,18 +46,18 @@ Privatus AI nepakeičia visų debesų įrankių, bet leidžia **jautrius darbus 
 Mūsų kainos su PVM:
 
 - **AI įdiegimas į jūsų turimą kompiuterį:** {{kaina:idiegimas}}.
-- **Verslo AI serveris** (įranga ir diegimas, paieška dokumentuose, keli vartotojai): {{kaina:verslo-serveris}}.
+- **Paieška dokumentuose ir keli vartotojai:** kainą nurodome pasiūlyme, nes ji priklauso nuo darbų.
 - **Palaikymas verslui:** {{kaina:palaikymas-verslui}}
 
-Tiksli kaina priklauso nuo įrangos ir to, ką reikia sukonfigūruoti. Visas paslaugas rasite puslapyje [Diegimas ir paslaugos](/diegimas).
+Tiksli kaina priklauso nuo to, ką reikia sukonfigūruoti. Visas paslaugas rasite puslapyje [AI diegimas ir palaikymas](/diegimas).
 
 Palyginimui: debesų AI prenumerata dažnai kainuoja kelias dešimtis eurų per mėnesį kiekvienam darbuotojui. 20 žmonių komandai per metus tai jau tūkstančiai eurų, o duomenys vis tiek keliauja į išorę.
 
 ## Kaip vyksta diegimas
 
 1. **Pokalbis.** Išsiaiškiname, kokius darbus norite atlikti su AI, kiek žmonių juo naudosis ir kokie duomenys jautrūs.
-2. **Pasiūlymas.** Parenkame įrangą ir modelius, pateikiame kainą ir terminą.
-3. **Įdiegimas.** Paruošiame įrangą, įdiegiame modelius, sąsają, prisijungimus ir paiešką dokumentuose.
+2. **Pasiūlymas.** Parenkame modelius, patikriname jūsų kompiuterį ar serverį, pateikiame kainą ir terminą.
+3. **Įdiegimas.** Įdiegiame modelius, sąsają, prisijungimus ir paiešką dokumentuose.
 4. **Bandymas.** Kartu išbandome su jūsų tikrais dokumentais ir užduotimis.
 5. **Apmokymas.** Parodome darbuotojams, kaip naudotis ir ko AI neprašyti.
 6. **Palaikymas.** Prireikus atnaujiname sistemą ir modelius kas mėnesį.
@@ -78,7 +78,7 @@ Privatus AI padeda laikytis BDAR, bet nepanaikina pareigų. Rekomenduojame:
 
 **Kiek laiko trunka diegimas įmonėje?**
 
-Paprastas diegimas į turimą kompiuterį užtrunka dieną. Verslo serveris su paieška dokumentuose ir keliais vartotojais paprastai užtrunka nuo kelių dienų iki dviejų savaičių, priklausomai nuo įrangos pristatymo ir dokumentų kiekio.
+Paprastas diegimas į turimą kompiuterį užtrunka dieną. Diegimas su paieška dokumentuose ir keliais vartotojais paprastai užtrunka nuo kelių dienų iki dviejų savaičių, priklausomai nuo dokumentų kiekio.
 
 **Ar galima pradėti mažai?**
 
@@ -86,4 +86,4 @@ Taip, ir tai rekomenduojame. Pradėkite nuo vieno skyriaus ir kelių aiškių u�
 
 ## Kitas žingsnis
 
-Papasakokite, ką norite daryti su AI, ir atsiųsime pasiūlymą. [Gauti pasiūlymą verslo AI](/kontaktai?plan=verslo-serveris) arba peržiūrėkite [įrangą](/iranga).
+Papasakokite, ką norite daryti su AI, ir atsiųsime pasiūlymą. [Gauti pasiūlymą](/kontaktai?plan=idiegimas).

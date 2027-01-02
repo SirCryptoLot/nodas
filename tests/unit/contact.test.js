@@ -2,7 +2,7 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import handler, { validate, escapeHtml, _resetRateLimit } from '../../api/contact.js';
 
-const valid = { name: 'Jonas', contact: 'jonas@pvz.lt', plan: 'rtx5090', message: 'Noriu AI', website: '' };
+const valid = { name: 'Jonas', contact: 'jonas@pvz.lt', plan: 'idiegimas', message: 'Noriu AI', website: '' };
 
 function fakeRes() {
   const res = { statusCode: null, body: null };
@@ -94,7 +94,7 @@ test('sends to Resend and returns 200', async () => {
   assert.equal(sent.to, 'to@nodas.lt');
   assert.equal(sent.from, 'forma@nodas.lt');
   assert.equal(sent.reply_to, 'jonas@pvz.lt');
-  assert.equal(sent.subject, 'Nauja užklausa: AI kompiuteris RTX 5090');
+  assert.equal(sent.subject, 'Nauja užklausa: AI diegimas');
 });
 
 test('no reply_to when contact is a phone number', async () => {
@@ -175,7 +175,7 @@ test('rate limit: 6th request from same IP within window gets 429', async () => 
 });
 
 test('validate accepts new plan values and topic', () => {
-  for (const plan of ['idiegimas', 'dgx-spark', 'rtx5090', 'rtx5090x2', 'rtxpro6000', 'dgx-station', 'verslo-serveris', 'palaikymas', 'necenzuruotas', 'nezinau']) {
+  for (const plan of ['svetaine', 'remontas', 'prieziura', 'idiegimas', 'palaikymas', 'necenzuruotas', 'nezinau']) {
     assert.equal(validate({ ...valid, plan }).ok, true, plan);
   }
   const r = validate({ ...valid, topic: '  Skaičiuoklė: Didelis (70B), 30 tok/s ' });
@@ -207,22 +207,4 @@ test('no Tema row when topic is empty', async () => {
 test('every form option is accepted by the API', async () => {
   const { PLAN_OPTIONS } = await import('../../src/data/plans.ts');
   for (const [value] of PLAN_OPTIONS) assert.equal(validate({ ...valid, plan: value }).ok, true, value);
-});
-
-test('validate accepts konfiguratorius plan with config text', () => {
-  const r = validate({ ...valid, plan: 'konfiguratorius', config: 'Įranga: RTX 5090\nModeliai:\n- Qwen3 8B: ~226 tok/s' });
-  assert.equal(r.ok, true);
-  assert.ok(r.data.config.startsWith('Įranga'));
-});
-
-test('config over 3000 chars rejected', () => {
-  assert.equal(validate({ ...valid, plan: 'konfiguratorius', config: 'a'.repeat(3001) }).ok, false);
-});
-
-test('config appears escaped with line breaks in email html', async () => {
-  const res = fakeRes();
-  await handler({ method: 'POST', body: { ...valid, plan: 'konfiguratorius', config: '<b>GPU</b>\nRAM 64 GB' } }, res);
-  const sent = JSON.parse(calls[0].opts.body);
-  assert.equal(sent.subject, 'Nauja užklausa: Konfigūratoriaus sistema');
-  assert.ok(sent.html.includes('<b>Konfigūracija:</b><br>&lt;b&gt;GPU&lt;/b&gt;<br>RAM 64 GB'));
 });

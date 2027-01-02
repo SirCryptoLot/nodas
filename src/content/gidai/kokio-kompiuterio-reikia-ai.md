@@ -1,11 +1,11 @@
 ---
 title: "Kokio kompiuterio reikia AI? VRAM gidas lokaliems modeliams"
 h1: "Kokio kompiuterio reikia AI?"
-description: "Kiek vaizdo plokštės atminties (VRAM) reikia lokaliam AI modeliui: paprastas gidas su lentele 8B, 32B, 70B ir 120B modeliams ir įrangos patarimais."
-date: "2026-11-05"
+description: "Kiek vaizdo plokštės atminties (VRAM) reikia lokaliam AI modeliui: paprastas gidas su lentele 8B, 32B, 70B ir 120B modeliams ir patarimais, ką rinktis."
+date: "2027-01-02"
 short: "VRAM gidas: kiek atminties reikia 8B, 32B, 70B ir 120B modeliams."
 order: 3
-related: ["/dgx-spark-vs-rtx-5090-vs-mac-studio", "/dgx-spark-lietuvoje", "/privatus-ai-imonei"]
+related: ["/privatus-ai-imonei"]
 ---
 
 Norint leisti AI savo kompiuteryje, svarbiausias klausimas yra ne procesorius ir ne disko dydis, o **atmintis**, tiksliau vaizdo plokštės atmintis, vadinama VRAM. Šiame gide paprastai paaiškiname, kodėl taip yra, kiek atminties reikia skirtingo dydžio modeliams ir kokią įrangą rinktis.
@@ -33,7 +33,7 @@ Tai apytiksliai skaičiai. Ilgas kontekstas, pavyzdžiui labai ilgi dokumentai, 
 
 ## MoE modeliai: didelis, bet greitas
 
-Kai kurie nauji modeliai yra **MoE** (mixture of experts) tipo. Jie turi daug parametrų, bet kiekvienam žodžiui naudoja tik mažą jų dalį. Pavyzdžiui, gpt-oss-120b turi 120 milijardų parametrų, bet vienu metu dirba tik apie 5 milijardai. Tokiam modeliui reikia daug atminties, kad jis tilptų, bet jis atsako beveik taip greitai kaip mažas modelis. Būtent todėl tokie modeliai puikiai tinka įrangai su daug atminties, pavyzdžiui DGX Spark.
+Kai kurie nauji modeliai yra **MoE** (mixture of experts) tipo. Jie turi daug parametrų, bet kiekvienam žodžiui naudoja tik mažą jų dalį. Pavyzdžiui, gpt-oss-120b turi 120 milijardų parametrų, bet vienu metu dirba tik apie 5 milijardai. Tokiam modeliui reikia daug atminties, kad jis tilptų, bet jis atsako beveik taip greitai kaip mažas modelis. Būtent todėl tokie modeliai puikiai tinka kompiuteriams su daug bendros atminties.
 
 ## Kiek atminties turi populiari įranga
 
@@ -44,7 +44,7 @@ Kai kurie nauji modeliai yra **MoE** (mixture of experts) tipo. Jie turi daug pa
 - **Mac Studio:** iki 512 GB bendros atminties. Telpa labai dideli modeliai, bet tai Apple sistema, ne NVIDIA.
 - **NVIDIA DGX Station:** 288 GB itin greitos atminties. Didžiausi modeliai ir daug vartotojų.
 
-Visus šiuos variantus palyginti pagal jūsų norimą modelį ir greitį galite [skaičiuoklėje](/skaiciuokle).
+Kelis dažniausius variantus palyginti pagal jūsų norimą modelį ir greitį galite [skaičiuoklėje](/skaiciuokle).
 
 ## Kiek greičio reikia
 
@@ -76,4 +76,4 @@ Taip, jei jame yra NVIDIA vaizdo plokštė su bent 12–16 GB atminties. Tokiame
 3. Patikrinkite, ar atminties greičio užteks norimam atsakymų greičiui.
 4. Verslui pridėkite rezervą keliems vartotojams.
 
-Jei norite, kad parinktume įrangą už jus, [parašykite mums](/kontaktai) arba peržiūrėkite mūsų [AI įrangą](/iranga).
+Abejojate, ar tiks jūsų kompiuteris? [Parašykite mums](/kontaktai?plan=idiegimas): nemokamai patikrinsime. Kompiuterių neparduodame, bet pasakysime, kokio reikia.

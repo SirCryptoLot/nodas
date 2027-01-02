@@ -1,0 +1,67 @@
+---
+// Bendras remonto ir priežiūros puslapių vaizdas. Tekstai: src/data/web.ts, kaina: src/data/catalog.ts.
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import CtaBand from './CtaBand.astro';
+import Faq from './Faq.astro';
+import Price from './Price.astro';
+import { SITE } from '../data/site';
+import { services } from '../data/catalog';
+import type { WebServiceText } from '../data/web';
+import { breadcrumbs, faqPage, service } from '../lib/seo';
+
+interface Props { slug: 'remontas' | 'prieziura'; t: WebServiceText }
+const { slug, t } = Astro.props;
+const s = services.find((x) => x.slug === slug)!;
+const href = `/kontaktai?plan=${slug}`;
+const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Svetainės', path: '/svetaines' }, { name: s.name, path: t.path }];
+---
+<Base
+  title={t.title}
+  description={t.description}
+  path={t.path}
+  jsonld={[breadcrumbs(crumbs, SITE), service({ ...s, path: t.path }, SITE), faqPage(t.faq)]}
+>
+  <section class="section page-head">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>{t.h1}</h1>
+      <p class="lead">{t.lead}</p>
+      <p class="service-price"><Price eur={s.priceFrom} monthly={!!s.unit} vat /></p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={href}>{t.cta}</a>
+        <a class="btn btn-secondary" href={t.other.href}>{t.other.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap two-col">
+      <div class="section-head">
+        <h2>{t.partsTitle}</h2>
+        <p>{t.partsText}</p>
+      </div>
+      <dl class="parts">
+        {t.parts.map((p) => <div><dt>{p.name}</dt><dd>{p.text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Kaip vyksta</h2></div>
+      <ol class="steps">
+        {t.steps.map((x) => <li><b>{x.name}</b><span>{x.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap two-col">
+      <div class="section-head"><h2>Dažni klausimai</h2></div>
+      <Faq items={t.faq} />
+    </div>
+  </section>
+
+  <CtaBand title={t.bandTitle} text={t.bandText} href={href} second={t.other} />
+</Base>

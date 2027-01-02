@@ -1,7 +1,7 @@
 ---
 import { PLAN_OPTIONS } from '../data/plans';
-interface Props { plan?: string; config?: string }
-const { plan = 'nezinau', config } = Astro.props;
+interface Props { plan?: string }
+const { plan = 'nezinau' } = Astro.props;
 ---
 <form id="forma" class="contact-form" method="post" action="/api/contact" novalidate>
   <div class="form-row">
@@ -15,7 +15,6 @@ const { plan = 'nezinau', config } = Astro.props;
   </label>
   <p class="topic-line" data-topic-line hidden>Tema: <b data-topic-text></b></p>
   <input type="hidden" name="topic" value="">
-  {config !== undefined && <input type="hidden" name="config" value={config}>}
   <label>Ko jums reikia?<textarea name="message" rows="5" maxlength="2000"></textarea></label>
   <div class="hp" aria-hidden="true"><label>Svetainė<input name="website" tabindex="-1" autocomplete="off"></label></div>
   <p class="small muted">Jūsų duomenis naudosime tik atsakyti į užklausą. <a href="/privatumas">Privatumo politika</a></p>

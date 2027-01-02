@@ -2,7 +2,7 @@
 title: "ES DI aktas įmonei: DI raštingumo pareiga ir ką daryti"
 h1: "ES DI aktas ir DI raštingumas įmonei"
 description: "Ką ES dirbtinio intelekto aktas reiškia Lietuvos įmonei, kuri naudoja AI: DI raštingumo pareiga nuo 2025 m. vasario, praktiniai žingsniai ir privatus AI."
-date: "2026-11-05"
+date: "2027-01-02"
 short: "Ką DI aktas reiškia AI naudojančiai įmonei."
 order: 13
 related: ["/privatus-ai-imonei", "/chatgpt-alternatyva-be-debesies", "/ai-klinikoms"]
@@ -69,10 +69,10 @@ Dažniausiai ne daugiau nei bet kuris kitas vidinis įrankis. Rekomenduojame apr
 
 ## Ką siūlome
 
-Diegdami privatų AI įmonei, ne tik paruošiame įrangą ir modelius, bet ir:
+Diegdami privatų AI įmonei, ne tik sukonfigūruojame modelius, bet ir:
 
 - padedame suformuluoti paprastas AI naudojimo taisykles;
 - apmokome darbuotojus, kaip naudotis įrankiu, kaip tikrinti rezultatus ir ko AI neprašyti;
 - sukonfigūruojame prieigą ir pokalbių saugojimą pagal jūsų poreikius.
 
-Apytiksliai įvertinti reikiamą įrangą galite [skaičiuoklėje](/skaiciuokle), o pasiūlymą su kaina gausite [parašę mums](/kontaktai?plan=verslo-serveris&tema=DI%20aktas%20ir%20privatus%20AI).
+Apytiksliai įvertinti kokio kompiuterio reikia, galite [skaičiuoklėje](/skaiciuokle), o pasiūlymą su kaina gausite [parašę mums](/kontaktai?plan=idiegimas&tema=DI%20aktas%20ir%20privatus%20AI).

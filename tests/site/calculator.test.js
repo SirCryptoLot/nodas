@@ -2,13 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { page, jsonld } from './dist.js';
 
-const NAMES = ['AI kompiuteris su RTX 5090', 'NVIDIA DGX Spark (GB10)', 'AI kompiuteris su 2× RTX 5090', 'AI darbo stotis su RTX PRO 6000', 'NVIDIA DGX Station (GB300)', 'Mac Studio M4 Max 128 GB', 'Mac Studio M3 Ultra 512 GB'];
+const NAMES = ['RTX 3060', 'RTX 5060 Ti', 'RTX 4090', 'RTX 5090', 'RTX PRO 6000', 'Mac Studio M4 Max'];
 
 test('calculator page server-renders a recommendation and all devices', () => {
   const h = page('/skaiciuokle');
   assert.match(h, /data-calc/);
   for (const n of NAMES) assert.ok(h.includes(n), n);
-  assert.match(h, /data-out="rec-name"[^>]*>[^<]+</);
+  assert.match(h, /data-out="result"[^>]*>[^<]+</);
   assert.match(h, /type="range"[^>]*min="5"[^>]*max="100"/);
   for (const m of ['8b', '32b', '70b', '120b']) assert.match(h, new RegExp(`name="model"[^>]*value="${m}"|value="${m}"[^>]*name="model"`), m);
   for (const u of ['1', '5', '20']) assert.match(h, new RegExp(`name="users"[^>]*value="${u}"|value="${u}"[^>]*name="users"`), `users ${u}`);
@@ -38,8 +38,4 @@ test('apytikslis įvertinimas label present', () => {
 
 test('calculator script is an external module', () => {
   assert.match(page('/skaiciuokle'), /<script type="module" src="\/_astro\/[^"]+\.js"/);
-});
-
-test('calculator recommendation shows the product price', () => {
-  assert.match(page('/skaiciuokle'), /data-out="rec-price"[^>]*>[^<]*Kaina pagal užklausą/);
 });

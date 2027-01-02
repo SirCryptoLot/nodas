@@ -2,7 +2,7 @@
 title: "Necenzūruoti AI modeliai: kas tai ir kaip juos leisti lokaliai"
 h1: "Necenzūruoti AI modeliai"
 description: "Kas yra necenzūruoti (uncensored) AI modeliai, kuo jie skiriasi nuo įprastų, kam jų reikia, kaip juos paleisti savo kompiuteryje ir už ką atsako naudotojas."
-date: "2026-11-05"
+date: "2027-01-02"
 short: "Kas yra uncensored modeliai ir kaip juos leisti savo kompiuteryje."
 order: 11
 related: ["/chatgpt-alternatyva-be-debesies", "/kokio-kompiuterio-reikia-ai", "/lietuviskas-ai-lokaliai"]
@@ -44,11 +44,11 @@ Necenzūruotos versijos dažniausiai kuriamos populiarių atvirų modelių pagri
 
 Svarbu žinoti: pašalinus filtrus, kai kurių modelių kokybė šiek tiek sumažėja. Todėl verta išbandyti kelis variantus ir pasirinkti geriausią.
 
-## Kokios įrangos reikia
+## Kokio kompiuterio reikia
 
 Necenzūruotiems modeliams reikia tokios pačios įrangos kaip įprastiems: kuo didesnis modelis, tuo daugiau atminties. Mažesni modeliai veiks kompiuteryje su gera NVIDIA vaizdo plokšte, didesniems reikia daugiau atminties. Apytiksliai pasitikrinti galite [skaičiuoklėje](/skaiciuokle), o plačiau paaiškiname gide [Kokio kompiuterio reikia AI](/kokio-kompiuterio-reikia-ai).
 
-Jei jau turite tinkamą kompiuterį, necenzūruotą modelį įdiegiame {{kaina:idiegimas}}. Jei ne, galime pasiūlyti [įrangą](/iranga) su jau įdiegtu modeliu.
+Jei jau turite tinkamą kompiuterį, necenzūruotą modelį įdiegiame {{kaina:idiegimas}}. Jei ne, pasakysime, kokio kompiuterio reikia.
 
 ## Atsakomybė
 

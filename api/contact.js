@@ -2,16 +2,11 @@
 
 const PLANS = {
   svetaine: 'Nauja svetainė',
-  idiegimas: 'AI įdiegimas',
-  'dgx-spark': 'DGX Spark',
-  rtx5090: 'AI kompiuteris RTX 5090',
-  rtx5090x2: 'AI kompiuteris 2× RTX 5090',
-  rtxpro6000: 'AI darbo stotis RTX PRO 6000',
-  'dgx-station': 'DGX Station',
-  'verslo-serveris': 'Verslo AI serveris',
-  palaikymas: 'Palaikymas',
+  remontas: 'Svetainės remontas',
+  prieziura: 'Svetainės priežiūra',
+  idiegimas: 'AI diegimas',
+  palaikymas: 'AI palaikymas',
   necenzuruotas: 'Necenzūruotas modelis',
-  konfiguratorius: 'Konfigūratoriaus sistema',
   nezinau: 'Nežinau',
 };
 
@@ -24,14 +19,12 @@ export function validate(body) {
     contact: str(b.contact),
     plan: str(b.plan) || 'nezinau',
     topic: str(b.topic),
-    config: str(b.config),
     message: str(b.message),
   };
   if (!data.name || data.name.length > 100) return { ok: false };
   if (!data.contact || data.contact.length > 200) return { ok: false };
   if (!Object.hasOwn(PLANS, data.plan)) return { ok: false };
   if (data.topic.length > 300) return { ok: false };
-  if (data.config.length > 3000) return { ok: false };
   if (data.message.length > 2000) return { ok: false };
   return { ok: true, data };
 }
@@ -96,14 +89,13 @@ export default async function handler(req, res) {
     return res.status(500).json({ ok: false, error: 'config' });
   }
 
-  const { name, contact, plan, topic, config, message } = v.data;
+  const { name, contact, plan, topic, message } = v.data;
   const rows = [
     ['Vardas', name],
     ['Kontaktas', contact],
-    ['Paketas', PLANS[plan]],
+    ['Paslauga', PLANS[plan]],
     ...(topic ? [['Tema', topic]] : []),
     ['Žinutė', message || '—'],
-    ...(config ? [['Konfigūracija', config]] : []),
   ];
   const html = rows
     .map(([k, val]) => `<p><b>${k}:</b><br>${escapeHtml(val).replace(/\n/g, '<br>')}</p>`)

@@ -2,7 +2,7 @@
 title: "AI buhalterijai: privatus dirbtinis intelektas finansų duomenims"
 h1: "AI buhalterijai"
 description: "Kaip buhalterijos ir finansų skyriai gali naudoti AI saugiai: kokius darbus jis palengvina ir kodėl finansų duomenims geriausiai tinka privatus AI."
-date: "2026-11-05"
+date: "2027-01-02"
 short: "Kaip buhalterija gali naudoti AI su konfidencialiais duomenimis."
 order: 7
 related: ["/privatus-ai-imonei", "/ai-teisininkams", "/chatgpt-alternatyva-be-debesies"]
@@ -40,9 +40,9 @@ Privatus AI veikia jūsų biure. Dokumentai, užklausos ir atsakymai lieka jūs�
 
 Galima sukurti atskiras erdves skirtingiems klientams ar skyriams, kad informacija nesimaišytų.
 
-## Kokios įrangos reikia
+## Kokio kompiuterio reikia
 
-Mažai buhalterijai iki kelių žmonių dažnai užtenka vieno galingo kompiuterio, pavyzdžiui [AI kompiuterio su RTX 5090](/iranga/ai-kompiuteris-rtx-5090). Didesniam skyriui ar buhalterinės apskaitos įmonei su daugeliu klientų verta svarstyti [DGX Spark](/dgx-spark-lietuvoje) arba [darbo stotį su RTX PRO 6000](/iranga/ai-darbo-stotis-rtx-pro-6000). Apytiksliai pasitikrinti galite [skaičiuoklėje](/skaiciuokle): pasirinkite vidutinį modelį ir tiek vartotojų, kiek turite darbuotojų.
+Mažai buhalterijai iki kelių žmonių dažnai užtenka vieno galingo kompiuterio su gera vaizdo plokšte. Didesniam skyriui reikia daugiau vaizdo atminties arba serverio. Apytiksliai pasitikrinti galite [skaičiuoklėje](/skaiciuokle): pasirinkite vidutinį modelį ir tiek vartotojų, kiek turite darbuotojų. Kompiuterių neparduodame: pasakysime, kokio reikia, jį nusipirksite patys, o mes įdiegsime AI.
 
 ## Ką verta žinoti
 
@@ -54,10 +54,10 @@ Mažai buhalterijai iki kelių žmonių dažnai užtenka vieno galingo kompiuter
 ## Kiek kainuoja
 
 - **Įdiegimas į turimą kompiuterį:** {{kaina:idiegimas}}, jei kompiuteris pakankamai galingas.
-- **Verslo AI serveris:** {{kaina:verslo-serveris}}, įranga ir diegimas su paieška dokumentuose.
+- **Paieška dokumentuose ir keli vartotojai:** kainą nurodome pasiūlyme, nes ji priklauso nuo darbų.
 - **Palaikymas verslui:** {{kaina:palaikymas-verslui}}
 
-Kainos su PVM. Visas paslaugas rasite puslapyje [Diegimas ir paslaugos](/diegimas).
+Kainos su PVM. Visas paslaugas rasite puslapyje [AI diegimas ir palaikymas](/diegimas).
 
 ## Dažni klausimai
 
@@ -71,8 +71,8 @@ Su privačiu AI taip, nes duomenys lieka jūsų įrangoje. Su viešais debesų �
 
 **Kiek laiko užtrunka įdiegimas?**
 
-Įdiegimas į turimą kompiuterį dažniausiai užtrunka vieną dieną. Jei reikia naujos įrangos, terminą nurodome pasiūlyme, nes jis priklauso nuo tiekėjo sandėlio.
+Įdiegimas į turimą kompiuterį dažniausiai užtrunka vieną dieną. Paieška dokumentuose ir keli vartotojai užtrunka ilgiau, terminą nurodome pasiūlyme.
 
 ## Kitas žingsnis
 
-Papasakokite, kiek žmonių dirba buhalterijoje ir kokius darbus norite palengvinti. Pasiūlysime sprendimą su kaina. [Gauti pasiūlymą](/kontaktai?plan=verslo-serveris&tema=AI%20buhalterijai).
+Papasakokite, kiek žmonių dirba buhalterijoje ir kokius darbus norite palengvinti. Pasiūlysime sprendimą su kaina. [Gauti pasiūlymą](/kontaktai?plan=idiegimas&tema=AI%20buhalterijai).

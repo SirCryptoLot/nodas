@@ -1,5 +1,4 @@
 // Struktūrizuoti duomenys (schema.org JSON-LD) Google'ui.
-import type { Product } from '../data/catalog.ts';
 
 type Site = { name: string; url: string; email: string; phone: string; areaServed: string };
 
@@ -18,7 +17,7 @@ export function organization(site: Site): object {
     url: site.url,
     logo: { '@type': 'ImageObject', url: site.url + LOGO, width: 512, height: 512 },
     image: site.url + '/og.png',
-    description: 'Svetainės, privatus AI ir jam skirta įranga įmonėms.',
+    description: 'Svetainių kūrimas, remontas ir priežiūra, privataus AI diegimas.',
     ...(site.email && { email: site.email }),
     ...(site.phone && { telephone: site.phone }),
     areaServed: country(site),
@@ -28,29 +27,6 @@ export function organization(site: Site): object {
 /** Pavadinimas, kurį Google rodo virš rezultato. */
 export function website(site: Site): object {
   return { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site.url + '/#website', name: site.name, alternateName: 'nodas.lt', url: site.url + '/', inLanguage: 'lt', publisher: { '@id': orgId(site) } };
-}
-
-/** Google prekės be kainos laiko klaida, todėl puslapiai šiuos duomenis deda tik prekėms su kaina. */
-export function product(p: Product, site: Site): object {
-  const out: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: p.name,
-    description: p.short,
-    url: `${site.url}/iranga/${p.slug}`,
-    image: site.url + '/og.png',
-    brand: { '@type': 'Brand', name: p.slug.startsWith('dgx') ? 'NVIDIA' : site.name },
-  };
-  if (p.priceEur !== null) {
-    out.offers = {
-      '@type': 'Offer',
-      price: p.priceEur,
-      priceCurrency: 'EUR',
-      url: `${site.url}/iranga/${p.slug}`,
-      seller: ref(site),
-    };
-  }
-  return out;
 }
 
 /** priceFrom yra „nuo“ kaina, todėl ji rašoma kaip mažiausia, o ne tiksli. */

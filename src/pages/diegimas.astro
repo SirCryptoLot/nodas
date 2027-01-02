@@ -4,33 +4,33 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Price from '../components/Price.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../data/site';
-import { services, WARRANTY_TEXT, priceText } from '../data/catalog';
+import { services as all, priceText } from '../data/catalog';
 import { breadcrumbs, service } from '../lib/seo';
 
-const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Diegimas ir paslaugos', path: '/diegimas' }];
+const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'AI diegimas', path: '/diegimas' }];
+const services = all.filter((s) => s.group === 'ai');
 const planFor: Record<string, string> = {
   idiegimas: 'idiegimas',
-  'verslo-serveris': 'verslo-serveris',
   'palaikymas-namams': 'palaikymas',
   'palaikymas-verslui': 'palaikymas',
 };
 ---
 <Base
   title="Privataus AI diegimas ir palaikymas: kainos"
-  description={`Privataus AI įdiegimas jūsų kompiuteryje ${priceText('idiegimas')}, verslo AI serveris ${priceText('verslo-serveris')}, palaikymas ${priceText('palaikymas-namams')}. Dokumentų paieška, keli vartotojai.`}
+  description={`Privataus AI įdiegimas jūsų kompiuteryje ${priceText('idiegimas')}, palaikymas ${priceText('palaikymas-namams')} Konfigūravimas, dokumentų paieška, keli vartotojai.`}
   path="/diegimas"
   jsonld={[breadcrumbs(crumbs, SITE), ...services.map((s) => service(s, SITE))]}
 >
   <section class="section page-head">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
-      <h1>Privataus AI diegimas</h1>
+      <h1>AI diegimas ir konfigūravimas</h1>
       <p class="lead">Įdiegiame AI, kuris veikia jūsų kompiuteryje ar serveryje: be debesų, be mokesčio kiekvienam vartotojui, su aiškia kaina.</p>
     </div>
   </section>
 
   <section class="section section-tight">
-    <div class="wrap grid grid-2">
+    <div class="wrap grid grid-3">
       {services.map((s) => (
         <article class="card service-card">
           <p class="eyebrow">{s.audience}</p>
@@ -43,7 +43,7 @@ const planFor: Record<string, string> = {
         </article>
       ))}
     </div>
-    <div class="wrap"><p class="small muted mt">Visos kainos nurodytos su PVM. Tiksli kaina priklauso nuo įrangos ir poreikių.</p></div>
+    <div class="wrap"><p class="small muted mt">Visos kainos nurodytos su PVM. Tiksli kaina priklauso nuo kompiuterio ir poreikių.</p></div>
   </section>
 
   <section class="section section-soft">
@@ -61,7 +61,7 @@ const planFor: Record<string, string> = {
       <div>
         <h2>Kaip vyksta</h2>
         <ol class="steps steps-vertical">
-          <li><b>Pokalbis</b><span>Nemokamai išsiaiškiname poreikius ir patikriname jūsų įrangą.</span></li>
+          <li><b>Pokalbis</b><span>Nemokamai išsiaiškiname poreikius ir patikriname jūsų kompiuterį.</span></li>
           <li><b>Pasiūlymas</b><span>Kaina ir terminas raštu.</span></li>
           <li><b>Įdiegimas</b><span>Įdiegiame, sukonfigūruojame, išbandome.</span></li>
           <li><b>Apmokymas</b><span>Parodome jums ir komandai, kaip naudotis.</span></li>
@@ -77,8 +77,8 @@ const planFor: Record<string, string> = {
         <p class="lead">Sistemos ir modelių atnaujinimai, naujų modelių įdiegimas ir pagalba, kai kas nors neveikia. Palaikymas perkamas atskirai, kas mėnesį.</p>
       </div>
       <div class="card">
-        <h3>Garantija</h3>
-        <p>{WARRANTY_TEXT}</p>
+        <h3>Kompiuterių neparduodame</h3>
+        <p>Pasakome, kokio reikia, jį nusiperkate patys ten, kur patogu. Pasitikrinti galite <a href="/skaiciuokle">skaičiuoklėje</a>.</p>
       </div>
     </div>
   </section>

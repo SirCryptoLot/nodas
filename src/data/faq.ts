@@ -20,12 +20,8 @@ export const faq: FaqItem[] = [
     a: 'Svarbiausia yra vaizdo plokštės arba bendros atminties kiekis: nuo jo priklauso, kokio dydžio modelis tilps. Pasinaudokite skaičiuokle arba parašykite mums: patarsime nemokamai.',
   },
   {
-    q: 'Kokia garantija įrangai?',
-    a: 'Įrangai taikoma tiekėjo garantija pagal tiekėjo sąlygas (dažniausiai 24 mėn.). Jei kas nutiktų, garantinius reikalus sutvarkome už jus.',
-  },
-  {
-    q: 'Per kiek laiko gausiu įrangą?',
-    a: 'Terminas nurodomas pasiūlyme ir priklauso nuo tiekėjo sandėlio. Kai įranga atvyksta, AI įdiegiame ir sukonfigūruojame prieš perduodant.',
+    q: 'Ar parduodate kompiuterius?',
+    a: 'Ne. Pasakome, kokio kompiuterio reikia jūsų darbui, jį nusiperkate patys, o mes įdiegiame ir sukonfigūruojame AI.',
   },
   {
     q: 'Ar įdiegiate necenzūruotus modelius?',
@@ -33,11 +29,11 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'Kas įeina į palaikymą?',
-    a: `Sistemos ir modelių atnaujinimai, naujų modelių įdiegimas, pagalba, kai kas nors neveikia. Palaikymas namams ${priceText('palaikymas-namams')}, verslui ${priceText('palaikymas-verslui')}.`,
+    a: `Sistemos ir modelių atnaujinimai, naujų modelių įdiegimas, pagalba, kai kas nors neveikia. Palaikymas namams ${priceText('palaikymas-namams')}, verslui ${priceText('palaikymas-verslui')}`,
   },
   {
     q: 'Kaip vyksta darbas?',
-    a: 'Nemokamas pokalbis apie jūsų poreikius, tada pasiūlymas su kaina ir terminu. Patvirtinus, paruošiame įrangą, įdiegiame AI ir parodome, kaip juo naudotis.',
+    a: 'Nemokamas pokalbis apie jūsų poreikius, tada pasiūlymas su kaina ir terminu. Patvirtinus, įdiegiame AI, sukonfigūruojame ir parodome, kaip juo naudotis.',
   },
   {
     q: 'Ar galite įdiegti AI mano jau turimame kompiuteryje?',

@@ -61,9 +61,8 @@ test('Ollama is slightly slower than llama.cpp', () => {
 test('data sanity', () => {
   for (const g of gpus) {
     assert.ok(g.vramGB > 0 && g.bandwidthGBs > 0, g.id);
-    assert.ok(g.priceEur === null || g.priceEur > 0, g.id);
   }
-  for (const c of cpus) assert.ok(c.ramBwGBs > 0 && c.priceEur > 0, c.id);
+  for (const c of cpus) assert.ok(c.ramBwGBs > 0, c.id);
   for (const m of models) assert.ok(m.sizeGB > 0 && m.activeB <= m.totalB, m.id);
   assert.ok(engines.length === 4);
   assert.ok(gpus.some((g) => g.id === 'rtx2080ti') && gpus.some((g) => g.id === 'rtxpro6000'));
@@ -78,8 +77,4 @@ test('MoE calibration: 4090 gpt-oss-20b within 10% of measured 232', () => {
 test('MoE calibration: 4090 Qwen3 30B-A3B within 20% of measured 198', () => {
   const r = estimate(sys('rtx4090', 1, 'r9-9950x', 64), model('qwen3-30b-a3b'), 'llamacpp', 1);
   assert.ok(r.tps >= 158 && r.tps <= 238, String(r.tps));
-});
-
-test('every GPU without a current price is marked used / on request', () => {
-  for (const g of gpus) if (g.priceEur === null) assert.equal(g.usedOnly, true, g.id);
 });

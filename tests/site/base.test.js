@@ -60,7 +60,7 @@ test('cookie question is on every page, closed until the script opens it, and ca
 
 test('header nav and footer links present', () => {
   const h = page('/');
-  for (const href of ['/svetaines', '/pavyzdziai', '/ai', '/konfiguratorius', '/iranga', '/diegimas', '/skaiciuokle', '/necenzuruoti-modeliai', '/duk', '/kontaktai', '/privatumas']) {
+  for (const href of ['/svetaines', '/svetainiu-remontas', '/svetainiu-prieziura', '/pavyzdziai', '/ai', '/diegimas', '/skaiciuokle', '/necenzuruoti-modeliai', '/duk', '/kontaktai', '/privatumas']) {
     assert.ok(h.includes(`href="${href}"`), href);
   }
 });

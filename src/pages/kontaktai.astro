@@ -9,7 +9,7 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Kontaktai', path: '/ko
 ---
 <Base
   title="Kontaktai: gauti pasiūlymą svetainei ar AI"
-  description="Parašykite, ko reikia: naujos svetainės, privataus AI ar jam skirtos įrangos. Atsiųsime pasiūlymą su kaina ir terminu. Pokalbis nemokamas."
+  description="Parašykite, ko reikia: naujos svetainės, jos remonto ar priežiūros, privataus AI. Atsiųsime pasiūlymą su kaina ir terminu. Pokalbis nemokamas."
   path="/kontaktai"
   jsonld={[breadcrumbs(crumbs, SITE), organization(SITE)]}
 >
@@ -18,7 +18,7 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Kontaktai', path: '/ko
       <div>
         <Breadcrumbs items={crumbs} />
         <h1>Gauti pasiūlymą</h1>
-        <p class="lead">Papasakokite, ko reikia: svetainės, privataus AI ar įrangos. Atsiųsime pasiūlymą su kaina ir terminu. Pirmas pokalbis nemokamas.</p>
+        <p class="lead">Papasakokite, ko reikia: svetainės, jos remonto, priežiūros ar privataus AI. Atsiųsime pasiūlymą su kaina ir terminu. Pirmas pokalbis nemokamas.</p>
         <dl class="contact-list">
           {SITE.email && <><dt>El. paštas</dt><dd data-email><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></>}
           {SITE.phone && <><dt>Telefonas</dt><dd data-phone><a href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`}>{SITE.phone}</a></dd></>}

@@ -2,7 +2,7 @@
 title: "AI klinikoms: privatus dirbtinis intelektas sveikatos duomenims"
 h1: "AI klinikoms"
 description: "Kaip klinikos ir gydymo įstaigos gali naudoti AI administraciniams darbams su pacientų duomenimis saugiai: privatus AI, kuris veikia įstaigos viduje."
-date: "2026-11-05"
+date: "2027-01-02"
 short: "AI administraciniams darbams su sveikatos duomenimis."
 order: 9
 related: ["/privatus-ai-imonei", "/di-aktas-imonei", "/chatgpt-alternatyva-be-debesies"]
@@ -53,17 +53,17 @@ Visa tai sukonfigūruojame diegimo metu ir aptariame su įstaigos duomenų apsau
 - **Medicininė terminologija lietuviškai.** Atviri modeliai ją supranta, bet rašo ne visada tiksliai, todėl redagavimas būtinas.
 - **Pradėkite mažai.** Vienas ar du aiškūs darbai, pavyzdžiui laiškų juodraščiai ir tvarkų paieška, duoda greičiausią naudą.
 
-## Kokios įrangos reikia
+## Kokio kompiuterio reikia
 
-Mažai klinikai dažnai užtenka vieno galingo kompiuterio, pavyzdžiui [AI kompiuterio su RTX 5090](/iranga/ai-kompiuteris-rtx-5090). Didesnei įstaigai su daugeliu darbuotojų verta svarstyti [darbo stotį su RTX PRO 6000](/iranga/ai-darbo-stotis-rtx-pro-6000) arba [DGX Spark](/dgx-spark-lietuvoje). Apytiksliai pasitikrinti galite [skaičiuoklėje](/skaiciuokle).
+Mažai klinikai dažnai užtenka vieno galingo kompiuterio su gera vaizdo plokšte. Didesnei įstaigai su daugeliu darbuotojų reikia daugiau vaizdo atminties arba serverio. Apytiksliai pasitikrinti galite [skaičiuoklėje](/skaiciuokle). Kompiuterių neparduodame: pasakysime, kokio reikia, jį nusipirksite patys, o mes įdiegsime AI.
 
 ## Kiek kainuoja
 
-- **Verslo AI serveris** su paieška dokumentuose ir keliais vartotojais: {{kaina:verslo-serveris}}.
+- **Paieška dokumentuose ir keli vartotojai:** kainą nurodome pasiūlyme, nes ji priklauso nuo darbų.
 - **Įdiegimas į turimą kompiuterį:** {{kaina:idiegimas}}.
 - **Palaikymas verslui:** {{kaina:palaikymas-verslui}}
 
-Kainos su PVM. Plačiau: [Diegimas ir paslaugos](/diegimas).
+Kainos su PVM. Plačiau: [AI diegimas ir palaikymas](/diegimas).
 
 ## Dažni klausimai
 
@@ -81,4 +81,4 @@ Taip. Privatus AI veikia klinikos tinkle ir interneto ryšio darbui nereikia, to
 
 ## Kitas žingsnis
 
-Papasakokite, kokius administracinius darbus norite palengvinti ir kiek darbuotojų naudosis AI. Pasiūlysime sprendimą, kuris duomenų neišleidžia iš klinikos. [Gauti pasiūlymą](/kontaktai?plan=verslo-serveris&tema=AI%20klinikoms).
+Papasakokite, kokius administracinius darbus norite palengvinti ir kiek darbuotojų naudosis AI. Pasiūlysime sprendimą, kuris duomenų neišleidžia iš klinikos. [Gauti pasiūlymą](/kontaktai?plan=idiegimas&tema=AI%20klinikoms).

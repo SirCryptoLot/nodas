@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ExampleShot from '../components/ExampleShot.astro';
+import { priceText } from '../data/catalog';
 import { SITE } from '../data/site';
 import { organization, website } from '../lib/seo';
 ---
 <Base
-  title="nodas · Svetainės, privatus AI ir įranga įmonėms"
-  description="Kuriame svetaines, įdiegiame privatų AI ir parduodame jam skirtą įrangą. Nuo pirmo pokalbio iki palaikymo, visoje Lietuvoje."
+  title="nodas · Svetainės, jų priežiūra ir AI įmonėms"
+  description="Kuriame, taisome ir prižiūrime svetaines, įdiegiame privatų AI jūsų kompiuteryje. Nuo pirmo pokalbio iki palaikymo, visoje Lietuvoje."
   path="/"
   jsonld={[website(SITE), organization(SITE)]}
 >
@@ -15,7 +16,7 @@ import { organization, website } from '../lib/seo';
     <div class="wrap hero-grid hero-web">
       <div>
         <h1>Svetainė ir AI jūsų įmonei.</h1>
-        <p class="lead">Sukuriame svetainę, kurią patys lengvai pakeisite. Įdiegiame AI, kuris veikia jūsų kompiuteryje, ir parduodame jam skirtą įrangą.</p>
+        <p class="lead">Kuriame, taisome ir prižiūrime svetaines. Įdiegiame AI, kuris veikia jūsų kompiuteryje.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="/kontaktai">Gauti pasiūlymą</a>
           <a class="btn btn-secondary" href="/pavyzdziai">Žiūrėti pavyzdį</a>
@@ -33,16 +34,20 @@ import { organization, website } from '../lib/seo';
       <h2>Ką darome</h2>
       <ul class="offers">
         <li>
-          <h3><a href="/svetaines">Svetainės</a></h3>
+          <h3><a href="/svetaines">Svetainių kūrimas</a></h3>
           <p>Nuo vieno puslapio su telefonu ir darbo laiku iki svetainės su registracija ir apmokėjimu. Gerai veikia telefone.</p>
         </li>
         <li>
-          <h3><a href="/ai">Privatus AI</a></h3>
-          <p>Kaip ChatGPT, tik jūsų kompiuteryje ar serveryje. Atsako pagal jūsų dokumentus, o duomenys niekur neišeina.</p>
+          <h3><a href="/svetainiu-remontas">Svetainių remontas</a></h3>
+          <p>Svetainė lėta, sugedusi ar nulaužta? Surandame priežastį ir sutaisome. Kaina {priceText('remontas')}.</p>
         </li>
         <li>
-          <h3><a href="/iranga">AI įranga</a></h3>
-          <p>NVIDIA DGX Spark, AI kompiuteriai ir darbo stotys. Atkeliauja su jau įdiegtu ir sukonfigūruotu AI.</p>
+          <h3><a href="/svetainiu-prieziura">Svetainių priežiūra</a></h3>
+          <p>Stebime, atnaujiname, darome atsargines kopijas ir smulkius pakeitimus. Kaina {priceText('prieziura')}</p>
+        </li>
+        <li>
+          <h3><a href="/ai">AI diegimas</a></h3>
+          <p>Kaip ChatGPT, tik jūsų kompiuteryje ar serveryje. Atsako pagal jūsų dokumentus, o duomenys niekur neišeina. Kaina {priceText('idiegimas')}.</p>
         </li>
       </ul>
     </div>
@@ -56,7 +61,7 @@ import { organization, website } from '../lib/seo';
       <ol class="steps">
         <li><b>Pokalbis</b><span>Nemokamai išsiaiškiname, ko jums reikia.</span></li>
         <li><b>Pasiūlymas</b><span>Kaina ir terminas raštu.</span></li>
-        <li><b>Darbas</b><span>Sukuriame svetainę arba įdiegiame AI. Rezultatą pamatote prieš paleidžiant.</span></li>
+        <li><b>Darbas</b><span>Sukuriame, sutaisome ar įdiegiame. Rezultatą pamatote prieš paleidžiant.</span></li>
         <li><b>Apmokymas</b><span>Parodome, kaip naudotis, ir liekame šalia.</span></li>
       </ol>
     </div>

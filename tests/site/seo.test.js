@@ -30,7 +30,7 @@ test('canonical sutampa su puslapiu, o sitemap turi visus puslapius', () => {
     assert.equal(attr(page(p), /rel="canonical" href="([^"]+)"/), 'https://nodas.lt' + p, p);
     assert.ok(map.includes(`<loc>https://nodas.lt${p}</loc>`), p);
   }
-  assert.match(map, /dgx-spark-lietuvoje<\/loc><lastmod>20/);
+  assert.match(map, /kokio-kompiuterio-reikia-ai<\/loc><lastmod>20/);
 });
 
 test('visos vidinės nuorodos ir nukreipimai veda į esamus puslapius', () => {
@@ -43,11 +43,11 @@ test('visos vidinės nuorodos ir nukreipimai veda į esamus puslapius', () => {
   }
 });
 
-test('struktūrizuoti duomenys: be tuščių laukų ir be prekių be kainos', () => {
+test('struktūrizuoti duomenys: be tuščių laukų ir be prekių', () => {
   for (const p of real) {
     const text = JSON.stringify(jsonld(page(p)));
     assert.doesNotMatch(text, /:""|:null|\[TEL/, p);
-    for (const item of jsonld(page(p))) if (item['@type'] === 'Product') assert.ok(item.offers, p);
+    for (const item of jsonld(page(p))) if (item['@type'] === 'Product') assert.fail(p);
   }
   assert.deepEqual(jsonld(page('/')).map((i) => i['@type']), ['WebSite', 'Organization']);
 });

@@ -2,7 +2,7 @@
 title: "Lietuviškas AI lokaliai: kaip AI kalba lietuviškai ir TildeOpen"
 h1: "Lietuviškas AI lokaliai"
 description: "Ar lokalus AI gali gerai dirbti lietuviškai? Kaip atviri modeliai susidoroja su lietuvių kalba, kas yra TildeOpen ir kaip pasirinkti modelį lietuviškiems darbams."
-date: "2026-11-05"
+date: "2027-01-02"
 short: "Kaip lokalūs modeliai dirba lietuviškai ir kas yra TildeOpen."
 order: 12
 related: ["/chatgpt-alternatyva-be-debesies", "/privatus-ai-imonei", "/kokio-kompiuterio-reikia-ai"]
@@ -44,9 +44,9 @@ Dažnai geriausias sprendimas yra **keli modeliai vienoje sistemoje**: vienas gr
 - **Prašykite pataisyti.** Modelis gali pats patikrinti ir pataisyti savo teksto kalbą.
 - **Tikrinkite.** Svarbius tekstus visada perskaitykite prieš siųsdami.
 
-## Kokios įrangos reikia
+## Kokio kompiuterio reikia
 
-Lietuviškiems darbams geriau tinka didesni modeliai, todėl verta turėti daugiau atminties. Vidutiniam modeliui, pavyzdžiui 30B, užtenka [AI kompiuterio su RTX 5090](/iranga/ai-kompiuteris-rtx-5090). Didesniems modeliams tinka [DGX Spark](/dgx-spark-lietuvoje) ar [darbo stotis su RTX PRO 6000](/iranga/ai-darbo-stotis-rtx-pro-6000). Apytiksliai pasitikrinti galite [skaičiuoklėje](/skaiciuokle).
+Lietuviškiems darbams geriau tinka didesni modeliai, todėl verta turėti daugiau atminties. Vidutiniam modeliui, pavyzdžiui 30B, reikia apie 24 GB ar daugiau vaizdo atminties. Didesniems modeliams jos reikia 48 GB ir daugiau. Apytiksliai pasitikrinti galite [skaičiuoklėje](/skaiciuokle).
 
 ## Dažni klausimai
 

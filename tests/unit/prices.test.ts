@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { priceText, services } from '../../src/data/catalog.ts';
-import { calcView } from '../../src/lib/calcView.ts';
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const n of readdirSync(dir)) {
@@ -23,14 +22,11 @@ test('no hardcoded "nuo N €" prices outside catalog.ts', () => {
 
 test('priceText formats services from the catalog', () => {
   assert.equal(priceText('idiegimas'), 'nuo 149 €');
-  assert.equal(priceText('verslo-serveris'), 'nuo 4 000 €');
+  assert.equal(priceText('remontas'), 'nuo 39 €');
+  assert.equal(priceText('prieziura'), 'nuo 29 €/mėn.');
   assert.equal(priceText('palaikymas-namams'), 'nuo 29 €/mėn.');
   assert.equal(priceText('palaikymas-verslui'), 'nuo 99 €/mėn.');
-  assert.equal(services.length, 4);
-});
-
-test('calculator view carries the recommended product price', () => {
-  assert.equal(calcView('32b', 20, 1).priceText, 'Kaina pagal užklausą');
+  assert.equal(services.length, 5);
 });
 
 test('fillPrices replaces placeholders and throws on unknown service', async () => {

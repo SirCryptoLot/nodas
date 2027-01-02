@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SITE } from '../../src/data/site.ts';
-import { products, services } from '../../src/data/catalog.ts';
-import { organization, product, service, faqPage, breadcrumbs, article } from '../../src/lib/seo.ts';
+import { services } from '../../src/data/catalog.ts';
+import { organization, service, faqPage, breadcrumbs, article } from '../../src/lib/seo.ts';
 
 test('organization serves Lithuania', () => {
   const o: any = organization(SITE);
@@ -11,20 +11,6 @@ test('organization serves Lithuania', () => {
   assert.equal(o.areaServed.name, 'Lietuva');
   const bare: any = organization({ ...SITE, email: '', phone: '' });
   assert.ok(!('email' in bare) && !('telephone' in bare));
-});
-
-test('product jsonld omits offers when price is null', () => {
-  const p: any = product({ ...products[0], priceEur: null }, SITE);
-  assert.equal(p['@type'], 'Product');
-  assert.equal(p.url, 'https://nodas.lt/iranga/dgx-spark');
-  assert.equal('offers' in p, false);
-});
-
-test('product jsonld has EUR offer when priced', () => {
-  const p: any = product({ ...products[0], priceEur: 6500 }, SITE);
-  assert.equal(p.offers['@type'], 'Offer');
-  assert.equal(p.offers.price, 6500);
-  assert.equal(p.offers.priceCurrency, 'EUR');
 });
 
 test('service jsonld monthly unit', () => {
@@ -45,9 +31,9 @@ test('faqPage maps q/a to Question/acceptedAnswer', () => {
 });
 
 test('breadcrumbs positions start at 1 with absolute urls', () => {
-  const b: any = breadcrumbs([{ name: 'Pradžia', path: '/' }, { name: 'Įranga', path: '/iranga' }], SITE);
+  const b: any = breadcrumbs([{ name: 'Pradžia', path: '/' }, { name: 'AI', path: '/ai' }], SITE);
   assert.equal(b.itemListElement[0].position, 1);
-  assert.equal(b.itemListElement[1].item, 'https://nodas.lt/iranga');
+  assert.equal(b.itemListElement[1].item, 'https://nodas.lt/ai');
 });
 
 test('article has headline, date and publisher', () => {

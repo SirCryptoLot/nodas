@@ -5,15 +5,17 @@ import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../data/site';
 import { faq } from '../data/faq';
+import { webFaq, repair, care } from '../data/web';
 import { breadcrumbs, faqPage } from '../lib/seo';
 
 const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'DUK', path: '/duk' }];
+const web = [...webFaq, repair.faq[0], repair.faq[2], care.faq[0], care.faq[1]];
 ---
 <Base
-  title="DUK: dažni klausimai apie privatų AI ir įrangą"
-  description="Atsakymai į dažnus klausimus apie privatų AI: duomenų saugumas, lietuvių kalba, kokio kompiuterio reikia, garantija, pristatymas ir palaikymas."
+  title="DUK: klausimai apie svetaines ir privatų AI"
+  description="Atsakymai į dažnus klausimus: svetainių kūrimas, remontas ir priežiūra, privatus AI, duomenų saugumas, lietuvių kalba ir kokio kompiuterio reikia."
   path="/duk"
-  jsonld={[breadcrumbs(crumbs, SITE), faqPage(faq)]}
+  jsonld={[breadcrumbs(crumbs, SITE), faqPage([...web, ...faq])]}
 >
   <section class="section page-head">
     <div class="wrap">
@@ -24,8 +26,11 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'DUK', path: '/duk' }];
   </section>
   <section class="section section-tight">
     <div class="wrap narrow">
+      <h2 class="h3 duk-group">Svetainės</h2>
+      <Faq items={web} />
+      <h2 class="h3 duk-group">Privatus AI</h2>
       <Faq items={faq} />
     </div>
   </section>
-  <CtaBand />
+  <CtaBand title="Neradote atsakymo?" text="Parašykite, ko reikia. Atsakysime ir pasiūlysime sprendimą su kaina." second={{ href: '/svetaines', label: 'Apie svetaines' }} />
 </Base>

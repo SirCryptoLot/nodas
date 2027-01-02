@@ -11,12 +11,12 @@ const crumbs = [{ name: 'Pradžia', path: '/' }, { name: 'Necenzūruoti modeliai
 const items = [
   { q: 'Kas yra necenzūruotas AI modelis?', a: 'Atviras modelis, iš kurio pašalinti platformų atsisakymo filtrai. Jis atsako ten, kur komerciniai pokalbių robotai dažnai atsisako, pvz. saugumo tyrimuose, medicinos ar teisės klausimuose, kūrybiniame rašyme.' },
   { q: 'Ar tai legalu?', a: 'Atvirų modelių naudojimas savo kompiuteryje yra legalus. Įstatymai galioja ir čia: už modelio naudojimą ir sukurtą turinį atsako naudotojas.' },
-  { q: 'Kokius modelius įdiegiate?', a: 'Tokius, kokių reikia jūsų darbui: populiarius atvirus modelius ir jų versijas be filtrų. Parenkame pagal jūsų įrangą ir užduotis.' },
+  { q: 'Kokius modelius įdiegiate?', a: 'Tokius, kokių reikia jūsų darbui: populiarius atvirus modelius ir jų versijas be filtrų. Parenkame pagal jūsų kompiuterį ir užduotis.' },
 ];
 ---
 <Base
   title="Necenzūruoti AI modeliai jūsų kompiuteryje"
-  description="Įdiegiame necenzūruotus atvirus AI modelius jūsų kompiuteryje: be platformų filtrų, be debesų, be sekimo. Parenkame modelį pagal jūsų įrangą ir darbą."
+  description="Įdiegiame necenzūruotus atvirus AI modelius jūsų kompiuteryje: be platformų filtrų, be debesų, be sekimo. Parenkame modelį pagal jūsų kompiuterį ir darbą."
   path="/necenzuruoti-modeliai"
   jsonld={[breadcrumbs(crumbs, SITE), faqPage(items)]}
 >
@@ -36,7 +36,7 @@ const items = [
     <div class="wrap grid grid-3">
       <div class="card"><h3>Be filtrų</h3><p>Modelis atsako į klausimus, kuriuos komerciniai pokalbių robotai blokuoja.</p></div>
       <div class="card"><h3>Tik jūsų kompiuteryje</h3><p>Užklausos niekur nesiunčiamos. Niekas jų nemato ir nesaugo.</p></div>
-      <div class="card"><h3>Bet kokie modeliai</h3><p>Įdiegiame tokius modelius, kokių reikia jūsų darbui, ir parenkame pagal įrangą.</p></div>
+      <div class="card"><h3>Bet kokie modeliai</h3><p>Įdiegiame tokius modelius, kokių reikia jūsų darbui, ir parenkame pagal kompiuterį.</p></div>
     </div>
   </section>
 
@@ -50,5 +50,5 @@ const items = [
     </div>
   </section>
 
-  <CtaBand title="Norite necenzūruoto modelio?" text={`Įdiegsime į jūsų arba mūsų įrangą. Diegimas ${priceText('idiegimas')}.`} href="/kontaktai?plan=necenzuruotas&tema=Necenz%C5%ABruotas%20modelis" />
+  <CtaBand title="Norite necenzūruoto modelio?" text={`Įdiegsime jūsų kompiuteryje. Diegimas ${priceText('idiegimas')}.`} href="/kontaktai?plan=necenzuruotas&tema=Necenz%C5%ABruotas%20modelis" />
 </Base>

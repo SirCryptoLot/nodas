@@ -2,7 +2,7 @@
 title: "AI teisininkams: privatus dirbtinis intelektas advokatų kontoroms"
 h1: "AI teisininkams"
 description: "Kaip advokatų kontoros ir teisininkai gali naudoti AI darbui su sutartimis ir bylomis, išlaikant konfidencialumą: privatus AI, kuris veikia biure."
-date: "2026-11-05"
+date: "2027-01-02"
 short: "AI sutartims ir byloms, išlaikant konfidencialumą."
 order: 8
 related: ["/privatus-ai-imonei", "/ai-buhalterijai", "/chatgpt-alternatyva-be-debesies"]
@@ -44,9 +44,9 @@ Privatus AI veikia kontoros kompiuteryje ar serveryje. Sutartys ir bylų medžia
 - **Lietuvių kalba.** Atviri modeliai lietuviškus teisinius tekstus supranta gerai, bet rašo silpniau nei angliškai, todėl juodraščius reikia redaguoti.
 - **Didesnis modelis, geresnis rezultatas.** Sudėtingai teisinei analizei verta rinktis didesnį modelį ir galingesnę įrangą.
 
-## Kokios įrangos reikia
+## Kokio kompiuterio reikia
 
-Mažai kontorai su keliais teisininkais dažnai tinka [DGX Spark](/dgx-spark-lietuvoje): jame telpa dideli modeliai, jis tylus ir telpa biure. Jei svarbu greitis keliems žmonėms vienu metu, verta rinktis [darbo stotį su RTX PRO 6000](/iranga/ai-darbo-stotis-rtx-pro-6000). Apytiksliai pasitikrinti galite [skaičiuoklėje](/skaiciuokle): teisiniams darbams rinkitės didelį modelį.
+Teisiniams darbams geriau tinka didesni modeliai, todėl svarbiausia daug vaizdo atminties. Mažai kontorai dažnai užtenka vieno galingo kompiuterio, o jei AI vienu metu naudosis keli žmonės, reikia rezervo. Apytiksliai pasitikrinti galite [skaičiuoklėje](/skaiciuokle): rinkitės didelį modelį. Kompiuterių neparduodame: pasakysime, kokio reikia, jį nusipirksite patys, o mes įdiegsime AI.
 
 ## Saugumo patarimai
 
@@ -59,11 +59,11 @@ Visa tai sukonfigūruojame diegimo metu.
 
 ## Kiek kainuoja
 
-- **Verslo AI serveris** su paieška dokumentuose ir keliais vartotojais: {{kaina:verslo-serveris}}.
+- **Paieška dokumentuose ir keli vartotojai:** kainą nurodome pasiūlyme, nes ji priklauso nuo darbų.
 - **Įdiegimas į turimą kompiuterį:** {{kaina:idiegimas}}.
 - **Palaikymas verslui:** {{kaina:palaikymas-verslui}}
 
-Kainos su PVM. Plačiau: [Diegimas ir paslaugos](/diegimas).
+Kainos su PVM. Plačiau: [AI diegimas ir palaikymas](/diegimas).
 
 ## Dažni klausimai
 
@@ -81,4 +81,4 @@ Prie biuro sistemos galima jungtis saugiu ryšiu iš bet kur. Jei reikia dirbti 
 
 ## Kitas žingsnis
 
-Parašykite, kiek teisininkų dirba kontoroje ir kokius darbus norite palengvinti. Pasiūlysime sprendimą, kuris neišleidžia dokumentų iš kontoros. [Gauti pasiūlymą](/kontaktai?plan=verslo-serveris&tema=AI%20teisininkams).
+Parašykite, kiek teisininkų dirba kontoroje ir kokius darbus norite palengvinti. Pasiūlysime sprendimą, kuris neišleidžia dokumentų iš kontoros. [Gauti pasiūlymą](/kontaktai?plan=idiegimas&tema=AI%20teisininkams).
